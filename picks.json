@@ -3,28 +3,6 @@
   "links": {},
   "picks": [
     {
-      "id": "2026-12-04-stake10",
-      "fecha": "2026-12-04",
-      "hora": "12:30",
-      "liga": "2. Bundesliga",
-      "partido": "Arminia Bielefeld vs Dynamo Dresden",
-      "mercado": "Gana Bielefeld",
-      "cuota": 1.85,
-      "prob": 55,
-      "valor": 1.8,
-      "stake": 3,
-      "tipo": "stake10",
-      "canal": "todos",
-      "orden": 1,
-      "estado": "perdido",
-      "marcador": "0-0",
-      "argumentos": [
-        "Dresden no gana fuera de casa en sus últimos 10 partidos",
-        "Llega con 7 bajas y jugó Copa el martes (1-2 en Stuttgart)",
-        "Bielefeld suma 11 puntos en 6 partidos en casa"
-      ]
-    },
-    {
       "id": "2026-12-04-regalo-1",
       "fecha": "2026-12-04",
       "hora": "15:15",
@@ -38,7 +16,8 @@
       "tipo": "regalo",
       "canal": "telegram",
       "orden": 2,
-      "estado": "pendiente",
+      "estado": "ganado",
+      "marcador": "3-2",
       "argumentos": [
         "En los últimos 5 partidos de Sporting en casa hubo 17 goles",
         "Marítimo encaja 2.4 goles por partido en sus últimos 5",
@@ -65,6 +44,28 @@
         "Los partidos de Jong AZ promedian 4.5 goles esta temporada",
         "Los de RKC promedian 3.1 goles",
         "El modelo de las casas también da un 70% de más de 2.5"
+      ]
+    },
+    {
+      "id": "2026-12-04-stake10",
+      "fecha": "2026-12-04",
+      "hora": "12:30",
+      "liga": "2. Bundesliga",
+      "partido": "Arminia Bielefeld vs Dynamo Dresden",
+      "mercado": "Gana Bielefeld",
+      "cuota": 1.85,
+      "prob": 55,
+      "valor": 1.8,
+      "stake": 3,
+      "tipo": "stake10",
+      "canal": "todos",
+      "orden": 1,
+      "estado": "perdido",
+      "marcador": "0-0",
+      "argumentos": [
+        "Dresden no gana fuera de casa en sus últimos 10 partidos",
+        "Llega con 7 bajas y jugó Copa el martes (1-2 en Stuttgart)",
+        "Bielefeld suma 11 puntos en 6 partidos en casa"
       ]
     }
   ]
