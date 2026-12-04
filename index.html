@@ -349,8 +349,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#share');i
 
 /* Mi libreta: picks completos, cifrados con la clave de Ivan (privado.json) */
 let mio=null,mday=day;
-const TIPO_ALL={stake10:'Stake 10',regalo:'Regalo',combinada:'Combinada',semana:'Larga',vivo:'En vivo'};
-const SECS_ALL=[{t:'stake10',n:'Stake 10',d:'gratis a Telegram e Instagram'},{t:'regalo',n:'Regalos',d:'uno para cada canal'},{t:'combinada',n:'Combinadas',d:'solo tú'},{t:'semana',n:'Larga de 3-4 días',d:'lotería · solo tú'},{t:'vivo',n:'En vivo',d:'solo si se da la situación'}];
+const TIPO_ALL={stake10:'Stake 10',regalo:'Regalo',combinada:'Combinada',semana:'Larga',vivo:'En vivo',personal:'Mi apuesta'};
+const SECS_ALL=[{t:'stake10',n:'Stake 10',d:'gratis a Telegram e Instagram'},{t:'regalo',n:'Regalos',d:'uno para cada canal'},{t:'combinada',n:'Combinadas',d:'solo tú'},{t:'semana',n:'Larga de 3-4 días',d:'lotería · solo tú'},{t:'vivo',n:'En vivo',d:'solo si se da la situación'},{t:'personal',n:'Mis apuestas',d:'lo que jugué'}];
 const normKey=k=>String(k||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function decryptBox(o,pass){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
