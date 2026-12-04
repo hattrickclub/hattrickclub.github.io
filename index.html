@@ -121,10 +121,25 @@ h2.sec span{font:500 13px Inter,sans-serif;color:var(--soft);letter-spacing:0;te
 .bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
 .bar .t{height:12px;background:var(--deep);border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%}
 .bar b{text-align:right;white-space:nowrap}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(4,23,15,.96);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(4,23,15,.96);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 nav.tabs button{min-height:56px;border:0;border-radius:14px;background:none;color:var(--soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700}
 nav.tabs button svg{width:24px;height:24px}
 nav.tabs button[aria-selected=true]{color:var(--gold);background:var(--card)}
+details{margin-top:10px}summary{cursor:pointer;color:var(--soft);font-size:14px;min-height:30px}
+details p{margin:4px 0 0;font-size:15px}
+.legs{list-style:none;margin:10px 0 0;padding:0}
+.legs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.legs li em{font-style:normal;color:var(--soft);font-size:12px}
+.legs li b{grid-row:1/3;grid-column:2;align-self:center}
+.own{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.own button{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#062219;cursor:pointer;font-size:14px;font-weight:700}
+.copybox{width:100%;min-height:160px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--deep);color:var(--ink);padding:10px;font:14px/1.45 Inter,sans-serif}
+.lock{text-align:center;padding:26px 18px}
+.lock h3{font:700 20px Cinzel,serif;color:var(--gold);margin:0 0 6px}
+.lock input{display:block;width:100%;max-width:320px;margin:14px auto 10px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--deep);padding:0 14px;font-size:18px;text-align:center}
+.lock .err{color:var(--loss);font-size:14px;min-height:20px}
+.lockbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:var(--soft)}
+.lockbar button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -186,6 +201,21 @@ nav.tabs button[aria-selected=true]{color:var(--gold);background:var(--card)}
 <div id="stats"></div>
 </section>
 
+<section id="v-mio" hidden>
+<div class="box lock" id="lock">
+<h3>🔒 Mi libreta</h3>
+<p class="lg">Solo para ti: todas las apuestas del día, con casa, combinadas, la larga y en vivo.<br>Escribe tu clave una vez y queda guardada en este teléfono.</p>
+<form id="lockf"><input id="clave" type="password" autocomplete="current-password" autocapitalize="none" placeholder="Tu clave" aria-label="Clave"><button class="tg" type="submit">Abrir</button></form>
+<p class="err" id="lockerr"></p>
+</div>
+<div id="mio" hidden>
+<div class="lockbar"><span id="miogen"></span><button id="bloq" type="button">🔒 Bloquear</button></div>
+<div class="rec" id="miorec"></div>
+<div class="day"><button id="mprev" aria-label="Día anterior">‹</button><strong id="mdayl"></strong><button id="mnext" aria-label="Día siguiente">›</button></div>
+<div id="miolist"></div>
+</div>
+</section>
+
 <div class="foot"><b>+18 · Juega con responsabilidad.</b><br>Son pronósticos y estimaciones, no garantías. Apuesta solo lo que puedas perder.<br>Si el juego deja de ser diversión, llama al 1-800-GAMBLER.</div>
 </div>
 
@@ -193,6 +223,7 @@ nav.tabs button[aria-selected=true]{color:var(--gold);background:var(--card)}
 <button role="tab" data-v="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>Hoy</button>
 <button role="tab" data-v="calc" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Calculadora</button>
 <button role="tab" data-v="rec" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v5a5 5 0 01-10 0zM12 14v4M8 21h8M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4"/></svg>Récord</button>
+<button role="tab" data-v="mio" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>Mi libreta</button>
 </nav>
 
 <script>
@@ -235,21 +266,26 @@ function valChip(v){if(v==null||isNaN(v))return '';const c=v>=1?'pos':v>-1?'cero
 function gainTxt(m,c){m=nf(m);c=+c;if(!(m>0)||!(c>1))return '<span class="lg">Escribe un monto para ver cuánto cobras.</span>';return `Si gana cobras <b>${money(m*c)}</b> · ganas <b>+${money(m*(c-1))}</b>`}
 function estadoTxt(p){const e=p.estado||'pendiente';if(e==='pendiente')return '';return `<span class="bd ${esc(e)} r">${{ganado:'Ganado',perdido:'Perdido',nulo:'Nulo'}[e]||esc(e)}${p.marcador?' · '+esc(p.marcador):''}</span>`}
 
-function card(p){
+function card(p,priv=false){
  const t=tipoOf(p),prob=Math.max(0,Math.min(100,+p.prob||0)),imp=Math.round(100/(+p.cuota||1));
  const args=Array.isArray(p.argumentos)&&p.argumentos.length?p.argumentos:null;
  const ko=koText(p),m=store.get('calc-'+p.id,'');
+ const legs=priv&&Array.isArray(p.legs)&&p.legs.length?`<ul class="legs">${p.legs.map(l=>`<li><span>${esc(l.partido)} · <span style="color:var(--gold)">${esc(l.mercado)}</span></span><em>${esc(l.liga||'')}${l.hora?' · '+esc(l.hora):''}${l.prob?' · '+esc(l.prob)+'%':''}</em><b>${num(+l.cuota||0)}</b></li>`).join('')}</ul>`:'';
+ const cps=!priv?[]:t==='stake10'?['telegram','instagram']:t==='regalo'?[p.canal==='instagram'?'instagram':'telegram']:[];
  return `<article class="pk ${t==='stake10'?'s10':''}">
- <div class="pk-h"><span class="bd ${t==='stake10'?'g':''}">${esc(TIPO[t]||t)}</span>${p.canal&&CANAL[p.canal]?`<span class="bd">${CANAL[p.canal]}</span>`:''}${estadoTxt(p)}</div>
+ <div class="pk-h"><span class="bd ${t==='stake10'?'g':''}">${esc(TIPO_ALL[t]||t)}</span>${p.canal&&CANAL[p.canal]?`<span class="bd">${CANAL[p.canal]}</span>`:''}${priv&&p.casa?`<span class="bd">${esc(p.casa)}</span>`:''}${estadoTxt(p)}</div>
  <div class="lg">${esc(p.liga)}</div>
  <h3>${esc(p.partido)}</h3>
  <div class="mk"><div class="m">${esc(p.mercado)}</div><div class="o">${num(+p.cuota||0)}<small>cuota · stake ${esc(p.stake||1)}/10</small></div></div>
  ${ko?`<div class="ko" data-ko="${esc(p.id)}">${ko}</div>`:''}
  ${args?`<ul class="args">${args.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
+ ${legs}
  ${prob?`<div class="pb" aria-hidden="true"><i style="width:${prob}%"></i><u style="left:${Math.min(98,imp)}%"></u></div><div class="pbl"><span>Estimación <b style="color:var(--ink)">${prob}%</b> · la cuota pide ${imp}% (línea blanca)</span>${valChip(valor(p))}</div>`:''}
  <div class="calc"><label>Si apuestas $<input inputmode="decimal" data-calc="${esc(p.id)}" data-cuota="${esc(p.cuota)}" value="${esc(m)}" aria-label="Monto"></label>
  <div class="qk">${[5,10,20,50].map(q=>`<button data-q="${q}" data-for="${esc(p.id)}">$${q}</button>`).join('')}</div>
  <div class="out" data-out="${esc(p.id)}">${gainTxt(m,p.cuota)}</div></div>
+ ${priv&&p.fundamento?`<details><summary>Por qué</summary><p>${esc(p.fundamento)}</p></details>`:''}
+ ${cps.length?`<div class="own">${cps.map(c=>`<button data-copy="${esc(p.id)}" data-canal="${c}">Copiar ${c==='telegram'?'Telegram':'Instagram'}</button>`).join('')}</div>`:''}
  </article>`}
 
 function dedupe(l){const s=new Set();return l.filter(p=>{const k=(p.partido+'|'+p.mercado).toLowerCase();if(s.has(k))return false;s.add(k);return true})}
@@ -311,10 +347,49 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#share');i
  try{await navigator.clipboard.writeText(SHARE_TXT+'\n'+SHARE_URL);b.textContent='¡Enlace copiado!'}catch(e){b.textContent=SHARE_URL}
  setTimeout(()=>b.textContent=old,2500)});
 
+/* Mi libreta: picks completos, cifrados con la clave de Ivan (privado.json) */
+let mio=null,mday=day;
+const TIPO_ALL={stake10:'Stake 10',regalo:'Regalo',combinada:'Combinada',semana:'Larga',vivo:'En vivo'};
+const SECS_ALL=[{t:'stake10',n:'Stake 10',d:'gratis a Telegram e Instagram'},{t:'regalo',n:'Regalos',d:'uno para cada canal'},{t:'combinada',n:'Combinadas',d:'solo tú'},{t:'semana',n:'Larga de 3-4 días',d:'lotería · solo tú'},{t:'vivo',n:'En vivo',d:'solo si se da la situación'}];
+const normKey=k=>String(k||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decryptBox(o,pass){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(o.salt),iterations:o.iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o.iv)},key,b64(o.data));return JSON.parse(new TextDecoder().decode(pt))}
+async function loadMio(pass){const r=await fetch('privado.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('red');return decryptBox(await r.json(),pass)}
+async function openMio(){const k=store.get('clave','');if(!k){showLock();return}
+ if(mio)renderMio();
+ try{mio=await loadMio(k);renderMio()}catch(e){if(e&&e.message==='red'){if(!mio)showLock('Sin conexión. Inténtalo de nuevo.')}else{store.set('clave','');mio=null;showLock('La clave cambió. Escríbela otra vez.')}}}
+function showLock(msg){$('#lock').hidden=false;$('#mio').hidden=true;$('#lockerr').textContent=msg||''}
+function renderMio(){if(!mio)return;$('#lock').hidden=true;$('#mio').hidden=false;
+ const all=Array.isArray(mio.picks)?mio.picks.filter(p=>p&&p.fecha):[];
+ $('#miogen').textContent='Actualizado: '+(mio.generado?fmtDay(mio.generado):'—');
+ const a=new Date();a.setDate(a.getDate()-29);const from=ymd(a),l=all.filter(p=>p.fecha>=from);
+ const byT=group(l,p=>TIPO_ALL[tipoOf(p)]||p.tipo).slice(0,3);
+ $('#miorec').innerHTML=byT.length?byT.map(t=>`<div><b>${t.n?t.g+'/'+t.n:'—'}</b><span>${esc(t.k)} · ${sgn(t.u)} u · 30 días</span></div>`).join(''):'';
+ const today=ymd(new Date());
+ $('#mdayl').innerHTML=`${mday===today?'Hoy':esc(fmtDay(mday).split(',')[0])}<small>${esc(fmtDay(mday))}</small>`;
+ const list=all.filter(p=>p.fecha===mday).sort((x,y)=>(+x.orden||9)-(+y.orden||9));
+ let h='';if(!list.length)h=`<div class="empty">No hay apuestas guardadas para este día.</div>`;
+ for(const s of SECS_ALL){const g=list.filter(p=>tipoOf(p)===s.t);if(!g.length)continue;h+=`<h2 class="sec">${s.n}<span>${s.d}</span></h2>`+g.map(p=>card(p,true)).join('')}
+ $('#miolist').innerHTML=h}
+$('#lockf').addEventListener('submit',async e=>{e.preventDefault();const k=normKey($('#clave').value);if(k.length<8){$('#lockerr').textContent='Escribe tu clave completa.';return}
+ $('#lockerr').textContent='Abriendo…';
+ try{mio=await loadMio(k);store.set('clave',k);$('#clave').value='';renderMio()}catch(err){$('#lockerr').textContent=err&&err.message==='red'?'Sin conexión. Inténtalo de nuevo.':'Clave incorrecta.'}});
+$('#bloq').addEventListener('click',()=>{store.set('clave','');mio=null;showLock()});
+$('#mprev').addEventListener('click',()=>{const d=parse(mday);d.setDate(d.getDate()-1);mday=ymd(d);renderMio()});
+$('#mnext').addEventListener('click',()=>{const d=parse(mday);d.setDate(d.getDate()+1);mday=ymd(d);renderMio()});
+function postTxt(p,canal){const t=tipoOf(p),args=Array.isArray(p.argumentos)&&p.argumentos.length?p.argumentos.map(a=>'• '+a).join('\n'):(p.fundamento||'');
+ let s=`🏆 HAT TRICK CLUB · ${t==='stake10'?'STAKE 10':'REGALO'}\n\n${p.liga||''}\n${p.partido||''}\n${p.hora||''} (hora de Nueva York)\n\nMercado: ${p.mercado||''}\nCuota de referencia: ${num(+p.cuota||0)}\nStake: ${p.stake||1}/10\n\n${args}\n\n+18 · Juega con responsabilidad`;
+ if(canal==='instagram')s+=`\n\n#HatTrickClub #pronosticos #futbol #apuestasdeportivas`;return s}
+document.addEventListener('click',async e=>{const c=e.target.closest('button[data-copy]');if(!c||!mio)return;const p=(mio.picks||[]).find(x=>x.id===c.dataset.copy);if(!p)return;
+ const txt=postTxt(p,c.dataset.canal),old=c.textContent;
+ try{await navigator.clipboard.writeText(txt);c.textContent='¡Copiado!';setTimeout(()=>c.textContent=old,1500)}catch(err){const card=c.closest('.pk');let b=card.querySelector('.copybox');if(!b){b=document.createElement('textarea');b.className='copybox';b.readOnly=true;card.appendChild(b)}b.value=txt;b.focus();b.select()}});
+
 /* pestañas */
-function view(v){for(const b of $$('nav.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);for(const k of ['hoy','calc','rec'])$('#v-'+k).hidden=k!==v;store.set('tab',v);window.scrollTo(0,0)}
+function view(v){for(const b of $$('nav.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);for(const k of ['hoy','calc','rec','mio'])$('#v-'+k).hidden=k!==v;if(v==='mio')openMio();store.set('tab',v);window.scrollTo(0,0)}
 for(const b of $$('nav.tabs button'))b.addEventListener('click',()=>view(b.dataset.v));
-{const t=store.get('tab','hoy');view(['hoy','calc','rec'].includes(t)?t:'hoy')}
+{const t=store.get('tab','hoy');view(['hoy','calc','rec','mio'].includes(t)?t:'hoy')}
 $('#prev').addEventListener('click',()=>{const d=parse(day);d.setDate(d.getDate()-1);day=ymd(d);renderHoy()});
 $('#next').addEventListener('click',()=>{const d=parse(day);d.setDate(d.getDate()+1);day=ymd(d);renderHoy()});
 
@@ -359,7 +434,7 @@ async function load(){
  try{const r=await fetch('picks.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const s=await r.json();store.set('cache',JSON.stringify(s));apply(s);$('#status').textContent=''}
  catch(e){$('#status').textContent=picks.length?'Sin conexión: mostrando los últimos picks guardados.':'No se pudieron cargar los picks. Revisa tu conexión y vuelve a abrir la app.'}}
 load();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){day=ymd(new Date());load()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){day=ymd(new Date());mday=day;load();if(!$('#v-mio').hidden)openMio()}});
 setInterval(()=>{for(const el of $$('[data-ko]')){const p=picks.find(x=>x.id===el.dataset.ko);if(p)el.innerHTML=koText(p)}},30000);
 }
 </script>
