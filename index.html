@@ -135,7 +135,6 @@ nav.tabs button[aria-selected=true]{color:var(--gold);background:var(--card)}
 <div><h1>HAT TRICK CLUB</h1><p>Pronósticos de fútbol · resultados a la vista</p></div>
 <span class="sp"></span>
 <span id="links"></span>
-<button class="tg" id="share" type="button">Compartir app</button>
 </header>
 <p class="status" id="status">Cargando los picks…</p>
 
@@ -274,7 +273,7 @@ function renderHoy(){
  let h='';
  if(!list.length)h=`<div class="empty">Todavía no hay picks para este día.<br>Los picks gratis salen cada mañana entre las 8 y las 9 (hora de Nueva York).</div>`;
  for(const s of SECS){const l=list.filter(p=>tipoOf(p)===s.t);if(!l.length)continue;h+=`<h2 class="sec">${s.n}<span>${s.d}</span></h2>`+l.map(card).join('')}
- h+=`<div class="vip"><b>Próximamente · Canal VIP</b><p>Combinadas y la larga del fin de semana, con el mismo registro público de resultados.</p></div>`+INST;
+ h+=`<div class="vip"><b>Próximamente · Canal VIP</b><p>Combinadas y la larga del fin de semana, con el mismo registro público de resultados.</p></div>`+INST+`<div style="text-align:center;margin-top:16px"><button class="tg" id="share" type="button">Compartir app</button></div>`;
  $('#hoy').innerHTML=h;renderRec()}
 
 function group(l,fn){const m={};for(const p of l){const k=fn(p)||'—';(m[k]??=[]).push(p)}return Object.entries(m).map(([k,v])=>{const r=resolved(v);return{k,g:r.filter(p=>p.estado==='ganado').length,n:r.length,u:v.reduce((s,p)=>s+units(p),0)}}).sort((a,b)=>b.n-a.n)}
@@ -307,7 +306,7 @@ function renderAll(){renderLinks();renderHoy();renderStats();calcCombo()}
 /* compartir la app */
 const SHARE_URL='https://hattrickclub.github.io/';
 const SHARE_TXT='🏆 Hat Trick Club · Pronósticos de fútbol gratis cada mañana (Stake 10 y regalos), con todos los resultados a la vista. +18 · Juega con responsabilidad.';
-$('#share').addEventListener('click',async()=>{const b=$('#share'),old=b.textContent;
+document.addEventListener('click',async e=>{const b=e.target.closest('#share');if(!b)return;const old=b.textContent;
  if(navigator.share){try{await navigator.share({title:'Hat Trick Club',text:SHARE_TXT,url:SHARE_URL})}catch(e){}return}
  try{await navigator.clipboard.writeText(SHARE_TXT+'\n'+SHARE_URL);b.textContent='¡Enlace copiado!'}catch(e){b.textContent=SHARE_URL}
  setTimeout(()=>b.textContent=old,2500)});
