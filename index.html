@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hat Trick Club</title>
+<meta name="description" content="Pronósticos de fútbol: Stake 10, regalos del día y récord público.">
+<meta name="theme-color" content="#062219">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hat Trick Club">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#062219;--deep:#04170F;--card:#0B3628;--card2:#0F4232;--line:#245646;--ink:#F4EDD6;--soft:#A9C3B8;--gold:#E8C766;--gold2:#B8922E;--win:#35C27A;--loss:#E5675C;--void:#8AA39A}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg);margin:0}
+body{color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0 12px;flex-wrap:wrap}
+.top h1{margin:0;font:700 21px/1.05 Cinzel,serif;letter-spacing:2px;color:var(--gold)}
+.top p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.top .sp{flex:1}
+.tg{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;background:var(--gold);color:#062219;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.tg.o{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.status{font-size:13px;color:var(--soft);margin:0 0 10px}
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.rec div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rec b{display:block;font-size:22px;line-height:1.15;white-space:nowrap}
+.rec span{font-size:12px;color:var(--soft)}
+.day{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.day button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
+.day strong{flex:1;text-align:center;font-size:17px}
+.day small{display:block;font-size:12px;color:var(--soft);font-weight:500}
+h2.sec{font:700 16px/1.2 Cinzel,serif;color:var(--gold);letter-spacing:1px;margin:22px 0 10px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+h2.sec span{font:500 13px Inter,sans-serif;color:var(--soft);letter-spacing:0;text-align:right}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.pk.s10{border:2px solid var(--gold);background:linear-gradient(170deg,#145440 0%,#0B3628 60%);padding:18px}
+.pk-h{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bd{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.bd.g{background:var(--gold);color:#062219;border-color:var(--gold)}
+.bd.ganado{background:var(--win);color:#04170F;border-color:var(--win)}.bd.perdido{background:var(--loss);color:#2a0b08;border-color:var(--loss)}.bd.nulo{background:var(--void);color:#04170F;border-color:var(--void)}
+.pk-h .r{margin-left:auto}
+.lg{font-size:13px;color:var(--soft)}
+.pk h3{margin:2px 0 8px;font-size:20px;line-height:1.2}
+.s10 h3{font-size:23px}
+.mk{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--deep)}
+.mk .m{font-size:18px;font-weight:700;color:var(--gold);line-height:1.25}
+.s10 .mk .m{font-size:21px}
+.mk .o{font-size:34px;font-weight:800;line-height:1;white-space:nowrap;text-align:right}
+.s10 .mk .o{font-size:44px;color:var(--gold)}
+.mk .o small{display:block;font-size:12px;font-weight:500;color:var(--soft);margin-top:4px}
+.ko{font-size:14px;color:var(--soft);margin-top:10px}
+.ko b{color:var(--ink)}
+.args{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.args li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:15px}
+.args li::before{content:"";width:8px;height:8px;margin-top:8px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+.pb{height:8px;background:var(--deep);border-radius:99px;margin:14px 0 6px;position:relative;overflow:hidden}
+.pb i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.pb u{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.pbl{font-size:13px;color:var(--soft);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.val{font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.val.pos{background:var(--win);color:#04170F}.val.cero{border:1px solid var(--line);color:var(--soft)}.val.neg{background:#3a2420;color:#F1A59D}
+.calc{margin-top:14px;padding:12px;border-radius:14px;border:1px dashed var(--line)}
+.calc label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);flex-wrap:wrap}
+.calc input,.f input,.f select{min-height:44px;width:110px;border-radius:12px;border:1px solid var(--line);background:var(--deep);padding:0 12px;font-size:17px;font-weight:700}
+.qk{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.qk button,.chip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--gold);color:#062219;border-color:var(--gold)}
+.out{margin-top:8px;font-size:15px;min-height:22px}
+.out b{color:var(--win);font-size:18px}
+.empty{border:1px dashed var(--line);border-radius:18px;padding:26px 18px;text-align:center;color:var(--soft)}
+.vip{margin-top:18px;border-radius:20px;padding:18px;background:linear-gradient(135deg,#1c1606,#3a2c08);border:1px solid var(--gold2)}
+.vip b{font:700 17px Cinzel,serif;color:var(--gold);letter-spacing:1px}
+.vip p{margin:6px 0 0;font-size:15px;color:#EADFBF}
+.inst{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 16px 12px}
+.inst summary{cursor:pointer;font:700 16px Cinzel,serif;color:var(--gold);letter-spacing:1px;padding:12px 0;min-height:44px}
+.inst h4{margin:12px 0 4px;font-size:15px}
+.inst ol{margin:0;padding-left:22px;font-size:15px;display:grid;gap:4px}
+.inst p{margin:10px 0 0;font-size:13px;color:var(--soft)}
+.foot{margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);text-align:center}
+.foot b{color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px}
+.box h3{margin:0 0 4px;font-size:18px}
+.box p.h{margin:0 0 12px;font-size:14px;color:var(--soft)}
+.f{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f input{width:130px}
+.f select{width:auto}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:8px;margin-top:12px}
+.res div{background:var(--deep);border-radius:12px;padding:10px 12px}
+.res b{display:block;font-size:22px;white-space:nowrap}
+.res span{font-size:12px;color:var(--soft)}
+.verdict{margin-top:10px;font-size:15px}
+.row3{display:grid;grid-template-columns:minmax(0,1fr) 92px 80px 40px;gap:6px;align-items:center;margin-bottom:6px}
+.row3 input{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--deep);padding:0 10px;font-size:16px}
+.row3 button{min-height:42px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer}
+.add{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hr .t{font-weight:700}
+.hr .s{font-size:13px;color:var(--soft)}
+.hr .e{grid-row:1/3;grid-column:2;align-self:center;text-align:right;white-space:nowrap}
+.hr .e small{display:block;font-size:12px;color:var(--soft)}
+.dh{margin:18px 0 0;font-size:13px;color:var(--gold);font-weight:700;text-transform:capitalize}
+.big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.big .w{grid-column:1/-1}
+.big b{display:block;font-size:clamp(28px,8vw,44px);line-height:1.1;white-space:nowrap}
+.big .w b{color:var(--gold);font-size:clamp(40px,12vw,60px)}
+.big span{font-size:13px;color:var(--soft)}
+.pos{color:var(--win)}.neg{color:var(--loss)}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:12px;background:var(--deep);border-radius:99px;overflow:hidden}.bar .t i{display:block;height:100%}
+.bar b{text-align:right;white-space:nowrap}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(4,23,15,.96);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+nav.tabs button{min-height:56px;border:0;border-radius:14px;background:none;color:var(--soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-selected=true]{color:var(--gold);background:var(--card)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<img src="icons/icon-192.png" width="46" height="46" alt="" style="border-radius:12px">
+<div><h1>HAT TRICK CLUB</h1><p>Pronósticos de fútbol · resultados a la vista</p></div>
+<span class="sp"></span>
+<span id="links"></span>
+</header>
+<p class="status" id="status">Cargando los picks…</p>
+
+<section id="v-hoy">
+<div class="rec" id="rec"></div>
+<div class="day"><button id="prev" aria-label="Día anterior">‹</button><strong id="dayl"></strong><button id="next" aria-label="Día siguiente">›</button></div>
+<div id="hoy"></div>
+</section>
+
+<section id="v-calc" hidden>
+<div class="box">
+<h3>¿Cuánto cobro?</h3>
+<p class="h">Pon lo que vas a apostar y la cuota.</p>
+<div class="f"><input id="c-m" inputmode="decimal" value="10" aria-label="Monto en dólares"><span>$ a cuota</span><input id="c-c" inputmode="decimal" value="1.85" aria-label="Cuota decimal"></div>
+<div class="res" id="c-r"></div>
+</div>
+<div class="box">
+<h3>Arma tu combinada</h3>
+<p class="h">Agrega cuotas a mano o toca un pick de hoy. El % es opcional.</p>
+<div id="p-rows"></div>
+<div class="add"><button class="chip" id="p-add">+ Añadir otro partido</button><button class="chip" id="p-clr">Vaciar</button></div>
+<div class="add" id="p-today"></div>
+<div class="f" style="margin-top:10px"><span>Apuesta $</span><input id="p-m" inputmode="decimal" value="10" aria-label="Monto de la combinada"></div>
+<div class="res" id="p-r"></div>
+</div>
+<div class="box">
+<h3>Convertir cuota</h3>
+<p class="h">Decimal, americana o en centavos (¢).</p>
+<div class="f"><input id="x-v" inputmode="decimal" value="-150" aria-label="Valor de la cuota"><select id="x-t" aria-label="Tipo de cuota"><option value="am">Americana</option><option value="dec">Decimal</option><option value="k">Centavos ¢</option></select></div>
+<div class="res" id="x-r"></div>
+</div>
+<div class="box">
+<h3>¿Tiene valor?</h3>
+<p class="h">Tu probabilidad estimada contra la cuota.</p>
+<div class="f"><input id="v-p" inputmode="decimal" value="60" aria-label="Tu probabilidad en %"><span>% a cuota</span><input id="v-c" inputmode="decimal" value="1.75" aria-label="Cuota decimal"></div>
+<div class="res" id="v-r"></div>
+<p class="verdict" id="v-t"></p>
+</div>
+<div class="box">
+<h3>Tu banca</h3>
+<p class="h">Cuánto apostar sin arriesgar de más. Se guarda solo en este teléfono.</p>
+<div class="f"><span>Banca $</span><input id="b-v" inputmode="decimal" value="500" aria-label="Banca en dólares"></div>
+<div class="res" id="b-r"></div>
+</div>
+</section>
+
+<section id="v-rec" hidden>
+<div class="filters" id="r-f"></div>
+<div id="stats"></div>
+</section>
+
+<div class="foot"><b>+18 · Juega con responsabilidad.</b><br>Son pronósticos y estimaciones, no garantías. Apuesta solo lo que puedas perder.<br>Si el juego deja de ser diversión, llama al 1-800-GAMBLER.</div>
+</div>
+
+<nav class="tabs" role="tablist">
+<button role="tab" data-v="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>Hoy</button>
+<button role="tab" data-v="calc" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Calculadora</button>
+<button role="tab" data-v="rec" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v5a5 5 0 01-10 0zM12 14v4M8 21h8M7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4"/></svg>Récord</button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
+const fmtDay=s=>parse(s).toLocaleDateString('es-US',{weekday:'long',day:'numeric',month:'long'});
+const num=(x,d=2)=>Number(x).toFixed(d);
+const sgn=(x,d=1)=>(x>0?'+':'')+num(x,d);
+const money=x=>'$'+num(x);
+const nf=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isFinite(x)?x:NaN};
+const store={get(k,d){try{const v=localStorage.getItem('htc-'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('htc-'+k,v)}catch(e){}}};
+
+let picks=[],links={},day=ymd(new Date()),rp='30';
+const PUBLICO=['stake10','regalo'];
+const tipoOf=p=>p.tipo==='pick'||!p.tipo?'regalo':p.tipo;
+const vis=p=>PUBLICO.includes(tipoOf(p));
+const TIPO={stake10:'Stake 10',regalo:'Regalo'};
+const CANAL={todos:'Telegram e Instagram',telegram:'Telegram',instagram:'Instagram'};
+const isLink=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u);
+
+/* hora de Nueva York -> fecha real */
+function nyDate(f,h){const m=/^(\d{1,2}):(\d{2})$/.exec(String(h||'').trim());if(!m)return null;const[y,mo,d]=String(f).split('-').map(Number);const t=Date.UTC(y,mo-1,d,+m[1],+m[2]);
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(t)).map(x=>[x.type,x.value]));
+ const asNY=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute);return new Date(t+(t-asNY))}
+const otherTZ=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone!=='America/New_York'}catch(e){return false}})();
+function koText(p){const d=nyDate(p.fecha,p.hora);if(!d)return '';const mins=Math.round((d-Date.now())/60000);
+ const loc=otherTZ?` · tu hora ${d.toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'})}`:'';
+ const est=p.estado||'pendiente';
+ if(mins>0){const h=Math.floor(mins/60),m=mins%60;return `Empieza en <b>${h?h+' h ':''}${m} min</b> · ${esc(p.hora)} NY${loc}`}
+ if(est!=='pendiente')return `Terminado · ${esc(p.hora)} NY`;
+ if(mins>-120)return `<b>En juego</b> · empezó a las ${esc(p.hora)} NY`;
+ return `Terminado · esperando resultado`}
+
+function valor(p){if(typeof p.valor==='number')return p.valor;const pr=+p.prob,c=+p.cuota;return pr&&c?Math.round((pr/100*c-1)*1000)/10:null}
+function valChip(v){if(v==null||isNaN(v))return '';const c=v>=1?'pos':v>-1?'cero':'neg';return `<span class="val ${c}">${v>=1?'Valor '+sgn(v)+'%':v>-1?'Valor justo':'Sin valor '+sgn(v)+'%'}</span>`}
+function gainTxt(m,c){m=nf(m);c=+c;if(!(m>0)||!(c>1))return '<span class="lg">Escribe un monto para ver cuánto cobras.</span>';return `Si gana cobras <b>${money(m*c)}</b> · ganas <b>+${money(m*(c-1))}</b>`}
+function estadoTxt(p){const e=p.estado||'pendiente';if(e==='pendiente')return '';return `<span class="bd ${esc(e)} r">${{ganado:'Ganado',perdido:'Perdido',nulo:'Nulo'}[e]||esc(e)}${p.marcador?' · '+esc(p.marcador):''}</span>`}
+
+function card(p){
+ const t=tipoOf(p),prob=Math.max(0,Math.min(100,+p.prob||0)),imp=Math.round(100/(+p.cuota||1));
+ const args=Array.isArray(p.argumentos)&&p.argumentos.length?p.argumentos:null;
+ const ko=koText(p),m=store.get('calc-'+p.id,'');
+ return `<article class="pk ${t==='stake10'?'s10':''}">
+ <div class="pk-h"><span class="bd ${t==='stake10'?'g':''}">${esc(TIPO[t]||t)}</span>${p.canal&&CANAL[p.canal]?`<span class="bd">${CANAL[p.canal]}</span>`:''}${estadoTxt(p)}</div>
+ <div class="lg">${esc(p.liga)}</div>
+ <h3>${esc(p.partido)}</h3>
+ <div class="mk"><div class="m">${esc(p.mercado)}</div><div class="o">${num(+p.cuota||0)}<small>cuota · stake ${esc(p.stake||1)}/10</small></div></div>
+ ${ko?`<div class="ko" data-ko="${esc(p.id)}">${ko}</div>`:''}
+ ${args?`<ul class="args">${args.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
+ ${prob?`<div class="pb" aria-hidden="true"><i style="width:${prob}%"></i><u style="left:${Math.min(98,imp)}%"></u></div><div class="pbl"><span>Estimación <b style="color:var(--ink)">${prob}%</b> · la cuota pide ${imp}% (línea blanca)</span>${valChip(valor(p))}</div>`:''}
+ <div class="calc"><label>Si apuestas $<input inputmode="decimal" data-calc="${esc(p.id)}" data-cuota="${esc(p.cuota)}" value="${esc(m)}" aria-label="Monto"></label>
+ <div class="qk">${[5,10,20,50].map(q=>`<button data-q="${q}" data-for="${esc(p.id)}">$${q}</button>`).join('')}</div>
+ <div class="out" data-out="${esc(p.id)}">${gainTxt(m,p.cuota)}</div></div>
+ </article>`}
+
+function dedupe(l){const s=new Set();return l.filter(p=>{const k=(p.partido+'|'+p.mercado).toLowerCase();if(s.has(k))return false;s.add(k);return true})}
+const SECS=[{t:'stake10',n:'Stake 10',d:'el pick fuerte del día'},{t:'regalo',n:'Regalos',d:'uno para Telegram, otro para Instagram'}];
+const resolved=l=>l.filter(p=>p.estado==='ganado'||p.estado==='perdido');
+function units(p){const s=+p.stake||1,c=+p.cuota||1;return p.estado==='ganado'?s*(c-1):p.estado==='perdido'?-s:0}
+
+function renderRec(){
+ const a=new Date();a.setDate(a.getDate()-29);const from=ymd(a);
+ const l=picks.filter(p=>vis(p)&&p.fecha>=from);
+ const s10=resolved(l.filter(p=>tipoOf(p)==='stake10')),rg=resolved(l.filter(p=>tipoOf(p)==='regalo'));
+ const w=x=>x.filter(p=>p.estado==='ganado').length,u=l.reduce((s,p)=>s+units(p),0);
+ $('#rec').innerHTML=`<div><b>${s10.length?w(s10)+'/'+s10.length:'—'}</b><span>Stake 10 · 30 días</span></div><div><b>${rg.length?w(rg)+'/'+rg.length:'—'}</b><span>Regalos · 30 días</span></div><div><b class="${u>0?'pos':u<0?'neg':''}">${s10.length+rg.length?sgn(u)+' u':'—'}</b><span>unidades · 30 días</span></div>`}
+
+const INST=`<details class="inst"><summary>Ponla en tu celular como app</summary><h4>iPhone (Safari)</h4><ol><li>Abre este enlace en <b>Safari</b> (si lo abriste desde Telegram o Instagram, toca los tres puntos y elige “Abrir en Safari”).</li><li>Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Baja y toca <b>“Agregar a pantalla de inicio”</b>.</li><li>Deja el nombre <b>Hat Trick Club</b> y toca <b>Agregar</b>.</li></ol><h4>Android (Chrome)</h4><ol><li>Abre este enlace en <b>Chrome</b>.</li><li>Toca el menú de los <b>tres puntos</b> arriba a la derecha.</li><li>Toca <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b>.</li><li>Confirma con <b>Instalar</b> o <b>Agregar</b>.</li></ol><p>Queda el escudo de Hat Trick Club en tu pantalla y la app se abre a pantalla completa, sin barras del navegador. Es gratis y no ocupa espacio.</p></details>`;
+
+function renderHoy(){
+ const today=ymd(new Date());
+ $('#dayl').innerHTML=`${day===today?'Hoy':esc(fmtDay(day).split(',')[0])}<small>${esc(fmtDay(day))}</small>`;
+ const list=dedupe(picks.filter(p=>p.fecha===day&&vis(p)).sort((a,b)=>(+a.orden||9)-(+b.orden||9)));
+ let h='';
+ if(!list.length)h=`<div class="empty">Todavía no hay picks para este día.<br>Los picks gratis salen cada mañana entre las 8 y las 9 (hora de Nueva York).</div>`;
+ for(const s of SECS){const l=list.filter(p=>tipoOf(p)===s.t);if(!l.length)continue;h+=`<h2 class="sec">${s.n}<span>${s.d}</span></h2>`+l.map(card).join('')}
+ h+=`<div class="vip"><b>Próximamente · Canal VIP</b><p>Combinadas y la larga del fin de semana, con el mismo registro público de resultados.</p></div>`+INST;
+ $('#hoy').innerHTML=h;renderRec()}
+
+function group(l,fn){const m={};for(const p of l){const k=fn(p)||'—';(m[k]??=[]).push(p)}return Object.entries(m).map(([k,v])=>{const r=resolved(v);return{k,g:r.filter(p=>p.estado==='ganado').length,n:r.length,u:v.reduce((s,p)=>s+units(p),0)}}).sort((a,b)=>b.n-a.n)}
+function renderStats(){
+ $('#r-f').innerHTML=[['7','7 días'],['30','30 días'],['todo','Todo']].map(([k,n])=>`<button class="chip" data-rp="${k}" aria-pressed="${rp===k}">${n}</button>`).join('');
+ const a=new Date();a.setDate(a.getDate()-(rp==='7'?6:29));const from=rp==='todo'?'':ymd(a);
+ const l=picks.filter(p=>vis(p)&&p.fecha>=from),r=resolved(l),g=r.filter(p=>p.estado==='ganado').length;
+ if(!l.length){$('#stats').innerHTML=`<div class="empty">Sin picks en este periodo todavía. Todos los resultados, buenos y malos, quedan aquí.</div>`;return}
+ const u=l.reduce((s,p)=>s+units(p),0),st=r.reduce((s,p)=>s+(+p.stake||1),0);
+ const days={};for(const p of l)days[p.fecha]=(days[p.fecha]||0)+units(p);
+ const dk=Object.keys(days).sort().slice(-10),mx=Math.max(1,...dk.map(k=>Math.abs(days[k])));
+ const byT=group(l,p=>TIPO[tipoOf(p)]);
+ let hist='',last='';
+ for(const p of [...l].sort((a,b)=>b.fecha.localeCompare(a.fecha)||(+a.orden||9)-(+b.orden||9)).slice(0,200)){
+  if(p.fecha!==last){hist+=`<p class="dh">${esc(fmtDay(p.fecha))}</p>`;last=p.fecha}
+  const e=p.estado||'pendiente';
+  hist+=`<div class="hr"><span class="t">${esc(p.partido)}</span><span class="s">${esc(TIPO[tipoOf(p)])} · ${esc(p.mercado)} · ${num(+p.cuota||0)}</span><span class="e"><span class="bd ${esc(e)}">${{ganado:'Ganado',perdido:'Perdido',nulo:'Nulo',pendiente:'Pendiente'}[e]||esc(e)}</span>${p.marcador?`<small>${esc(p.marcador)}</small>`:''}</span></div>`}
+ $('#stats').innerHTML=`<div class="big"><div class="w"><b class="${u<0?'neg':''}">${sgn(u)} u</b><span>unidades ganadas · stake × (cuota − 1) si gana, − stake si pierde</span></div>
+ <div><b>${r.length?Math.round(100*g/r.length)+'%':'—'}</b><span>acierto · ${g} de ${r.length}</span></div><div><b class="${u>0?'pos':u<0?'neg':''}">${st?sgn(100*u/st)+'%':'—'}</b><span>ROI sobre lo apostado</span></div>
+ ${byT.map(t=>`<div><b>${t.n?t.g+'/'+t.n:'—'}</b><span>${esc(t.k)} · ${sgn(t.u)} u</span></div>`).join('')}</div>
+ <h2 class="sec">Por día<span>últimos ${dk.length}</span></h2><div class="box bars">${dk.map(k=>`<div class="bar"><span>${esc(parse(k).toLocaleDateString('es-US',{weekday:'short',day:'numeric'}))}</span><span class="t"><i style="width:${Math.round(100*Math.abs(days[k])/mx)}%;background:${days[k]<0?'var(--loss)':'var(--gold)'}"></i></span><b class="${days[k]>0?'pos':days[k]<0?'neg':''}">${sgn(days[k])}</b></div>`).join('')}</div>
+ <h2 class="sec">Todos los resultados<span>buenos y malos</span></h2><div>${hist}</div>`}
+
+function renderLinks(){
+ const h=[];if(isLink(links.telegram))h.push(`<a class="tg" href="${esc(links.telegram)}" target="_blank" rel="noopener">Únete a Telegram</a>`);
+ if(isLink(links.instagram))h.push(`<a class="tg o" href="${esc(links.instagram)}" target="_blank" rel="noopener">Instagram</a>`);
+ $('#links').innerHTML=h.join(' ')}
+function renderAll(){renderLinks();renderHoy();renderStats();calcCombo()}
+
+/* pestañas */
+function view(v){for(const b of $$('nav.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);for(const k of ['hoy','calc','rec'])$('#v-'+k).hidden=k!==v;store.set('tab',v);window.scrollTo(0,0)}
+for(const b of $$('nav.tabs button'))b.addEventListener('click',()=>view(b.dataset.v));
+{const t=store.get('tab','hoy');view(['hoy','calc','rec'].includes(t)?t:'hoy')}
+$('#prev').addEventListener('click',()=>{const d=parse(day);d.setDate(d.getDate()-1);day=ymd(d);renderHoy()});
+$('#next').addEventListener('click',()=>{const d=parse(day);d.setDate(d.getDate()+1);day=ymd(d);renderHoy()});
+
+/* calculadora dentro de cada pick */
+function setOut(id,v){const i=document.querySelector(`input[data-calc="${CSS.escape(id)}"]`);if(!i)return;if(v!=null)i.value=v;const o=document.querySelector(`[data-out="${CSS.escape(id)}"]`);if(o)o.innerHTML=gainTxt(i.value,i.dataset.cuota)}
+document.addEventListener('input',e=>{const i=e.target.closest('input[data-calc]');if(i){setOut(i.dataset.calc);store.set('calc-'+i.dataset.calc,i.value)}});
+document.addEventListener('click',e=>{
+ const q=e.target.closest('button[data-q]');if(q){setOut(q.dataset.for,q.dataset.q);store.set('calc-'+q.dataset.for,q.dataset.q);return}
+ const rb=e.target.closest('button[data-rp]');if(rb){rp=rb.dataset.rp;renderStats()}});
+
+/* calculadoras */
+function tile(v,l){return `<div><b>${v}</b><span>${l}</span></div>`}
+function amOf(d){return d>=2?'+'+Math.round((d-1)*100):'-'+Math.round(100/(d-1))}
+function calcPay(){const m=nf($('#c-m').value),c=nf($('#c-c').value);$('#c-r').innerHTML=m>0&&c>1?tile(money(m*c),'cobras si gana')+tile('+'+money(m*(c-1)),'ganancia neta')+tile(Math.round(100/c)+'%','la cuota pide')+tile(amOf(c),'en americana'):tile('—','pon monto y cuota (ej. 1.85)')}
+function calcX(){const v=nf($('#x-v').value),t=$('#x-t').value;let d=NaN;if(t==='dec')d=v;else if(t==='am')d=v>=100?1+v/100:v<=-100?1+100/Math.abs(v):NaN;else d=v>0&&v<100?100/v:NaN;
+ $('#x-r').innerHTML=d>1?tile(num(d),'decimal')+tile(amOf(d),'americana')+tile(Math.round(100/d)+'¢','centavos')+tile(Math.round(100/d)+'%','probabilidad que pide'):tile('—','americana: -150 o +120; decimal: 1.85; centavos: 55')}
+function calcV(){const p=nf($('#v-p').value),c=nf($('#v-c').value);if(!(p>0&&p<100&&c>1)){$('#v-r').innerHTML=tile('—','pon tu % y la cuota');$('#v-t').textContent='';return}
+ const v=(p/100*c-1)*100,need=100/c;$('#v-r').innerHTML=tile(Math.round(need)+'%','la cuota pide')+tile(`<span class="${v>=1?'pos':v>-1?'':'neg'}">${sgn(v)}%</span>`,'valor por cada $1');
+ $('#v-t').textContent=v>=3?'Tiene valor: si tu % es realista, a la larga esta apuesta rinde.':v>=1?'Valor pequeño: vale la pena solo si confías en tu %.':v>-1?'Precio justo: no ganas ventaja.':'Sin valor: la cuota paga menos de lo que debería.'}
+function calcB(){const b=nf($('#b-v').value);store.set('banca',$('#b-v').value);$('#b-r').innerHTML=b>0?tile(money(b*.01)+'–'+money(b*.02),'por pick (1-2%)')+tile(money(b*.02),'Stake 10 (máximo 2%)')+tile(money(b*.005),'combinada (0.5%)')+tile(money(b*.0025),'larga (0.25%)'):tile('—','pon tu banca')}
+let legs=[];try{legs=JSON.parse(store.get('combo','[]'))||[]}catch(e){legs=[]}if(!Array.isArray(legs)||!legs.length)legs=[{n:'',c:'',p:''},{n:'',c:'',p:''}];
+function drawLegs(){$('#p-rows').innerHTML=`<div class="row3 lg"><span>Partido</span><span>Cuota</span><span>% (opc.)</span><span></span></div>`+legs.map((l,i)=>`<div class="row3"><input data-li="${i}" data-k="n" value="${esc(l.n)}" placeholder="Partido ${i+1}" aria-label="Partido ${i+1}"><input data-li="${i}" data-k="c" inputmode="decimal" value="${esc(l.c)}" placeholder="1.50" aria-label="Cuota ${i+1}"><input data-li="${i}" data-k="p" inputmode="decimal" value="${esc(l.p)}" placeholder="70" aria-label="Probabilidad ${i+1}"><button data-del="${i}" aria-label="Quitar">×</button></div>`).join('');calcCombo()}
+function calcCombo(){store.set('combo',JSON.stringify(legs));
+ const today=picks.filter(p=>p.fecha===ymd(new Date())&&vis(p));
+ $('#p-today').innerHTML=today.length?`<span class="lg" style="align-self:center">Picks de hoy:</span>`+today.map(p=>`<button class="chip" data-addp="${esc(p.id)}">${esc(String(p.partido).split(' vs ')[0])} ${num(+p.cuota)}</button>`).join(''):'';
+ const ok=legs.filter(l=>nf(l.c)>1);const c=ok.reduce((s,l)=>s*nf(l.c),1),allp=ok.length&&ok.every(l=>nf(l.p)>0),pr=allp?ok.reduce((s,l)=>s*nf(l.p)/100,1):null,m=nf($('#p-m').value);
+ $('#p-r').innerHTML=ok.length>=2?tile(num(c),`cuota total · ${ok.length} partidos`)+tile(pr!=null?Math.round(pr*100)+'%':'—','probabilidad combinada')+tile(m>0?money(m*c):'—','cobras si gana')+(pr!=null?tile(`<span class="${pr*c-1>=0.01?'pos':pr*c-1>-0.01?'':'neg'}">${sgn((pr*c-1)*100)}%</span>`,'valor'):''):tile('—','agrega al menos 2 cuotas')}
+document.addEventListener('input',e=>{const i=e.target.closest('input[data-li]');if(i){legs[+i.dataset.li][i.dataset.k]=i.value;calcCombo()}});
+$('#p-rows').addEventListener('click',e=>{const d=e.target.closest('button[data-del]');if(d){legs.splice(+d.dataset.del,1);if(!legs.length)legs.push({n:'',c:'',p:''});drawLegs()}});
+$('#p-add').addEventListener('click',()=>{if(legs.length<10){legs.push({n:'',c:'',p:''});drawLegs()}});
+$('#p-clr').addEventListener('click',()=>{legs=[{n:'',c:'',p:''},{n:'',c:'',p:''}];drawLegs()});
+$('#p-today').addEventListener('click',e=>{const b=e.target.closest('button[data-addp]');if(!b)return;const p=picks.find(x=>x.id===b.dataset.addp);if(!p)return;const free=legs.findIndex(l=>!l.c);const leg={n:p.partido+' · '+p.mercado,c:String(p.cuota),p:p.prob?String(p.prob):''};if(free>=0)legs[free]=leg;else if(legs.length<10)legs.push(leg);drawLegs()});
+for(const[id,fn]of[['#c-m',calcPay],['#c-c',calcPay],['#x-v',calcX],['#x-t',calcX],['#v-p',calcV],['#v-c',calcV],['#b-v',calcB],['#p-m',calcCombo]]){$(id).addEventListener('input',fn);$(id).addEventListener('change',fn)}
+$('#b-v').value=store.get('banca','500');
+calcPay();calcX();calcV();calcB();drawLegs();
+
+/* datos: picks.json del mismo sitio, con copia en el teléfono por si no hay señal */
+function apply(s){picks=Array.isArray(s.picks)?s.picks.filter(p=>p&&p.fecha&&vis(p)):[];links=s.links||{};renderAll()}
+try{const c=JSON.parse(store.get('cache','null'));if(c)apply(c)}catch(e){}
+renderAll();
+async function load(){
+ try{const r=await fetch('picks.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const s=await r.json();store.set('cache',JSON.stringify(s));apply(s);$('#status').textContent=''}
+ catch(e){$('#status').textContent=picks.length?'Sin conexión: mostrando los últimos picks guardados.':'No se pudieron cargar los picks. Revisa tu conexión y vuelve a abrir la app.'}}
+load();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){day=ymd(new Date());load()}});
+setInterval(()=>{for(const el of $$('[data-ko]')){const p=picks.find(x=>x.id===el.dataset.ko);if(p)el.innerHTML=koText(p)}},30000);
+}
+</script>
+</body>
+</html>
