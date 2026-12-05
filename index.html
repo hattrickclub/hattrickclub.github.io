@@ -318,7 +318,7 @@ function renderHoy(){
  $('#dayl').innerHTML=`${day===today?'Hoy':esc(fmtDay(day).split(',')[0])}<small>${esc(fmtDay(day))}</small>`;
  const list=dedupe(picks.filter(p=>p.fecha===day&&vis(p)).sort((a,b)=>(+a.orden||9)-(+b.orden||9)));
  let h='';
- if(!list.length)h=`<div class="empty">Todavía no hay picks para este día.<br>Los picks gratis salen cada mañana entre las 8 y las 9 (hora de Nueva York).</div>`;
+ if(!list.length)h=`<div class="empty">Todavía no hay picks para este día.<br>Los picks del día siguiente salen cada noche antes de las 10 pm (hora de Nueva York).</div>`;
  for(const s of SECS){const l=list.filter(p=>tipoOf(p)===s.t);if(!l.length)continue;h+=`<h2 class="sec">${s.n}<span>${s.d}</span></h2>`+l.map(p=>card(p)).join('')}
  h+=`<div class="vip"><b>Próximamente · Canal VIP</b><p>Combinadas y la larga del fin de semana, con el mismo registro público de resultados.</p></div>`+REGLAS+INST+`<div style="text-align:center;margin-top:16px"><button class="tg" id="share" type="button">Compartir app</button></div>`;
  $('#hoy').innerHTML=h;renderRec()}
