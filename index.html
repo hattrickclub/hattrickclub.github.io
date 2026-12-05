@@ -148,6 +148,28 @@ details p{margin:4px 0 0;font-size:15px}
 .selbar button{min-height:40px;padding:0 14px;border-radius:99px;border:0;cursor:pointer;font-weight:800;font-size:14px}
 .selbar #selshare{background:var(--gold);color:#062219}
 .selbar #selclr{background:none;color:var(--soft);border:1px solid var(--line)}
+.lsum{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 4px;font-size:14px}
+.lsum .st{font-weight:800;font-size:13px;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.st.viva{background:#123f2d;color:var(--win);border:1px solid var(--win)}.st.peligro{background:#3a2420;color:#F1A59D;border:1px solid var(--loss)}.st.perdida{background:var(--loss);color:#2a0b08}.st.ganada{background:var(--win);color:#04170F}.st.espera{background:var(--card2);color:var(--soft);border:1px solid var(--line)}
+.dots{display:inline-flex;gap:4px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--deep);border:1px solid var(--line)}
+.dots i.ganado,.dots i.ganando{background:var(--win);border-color:var(--win)}.dots i.perdido,.dots i.perdiendo{background:var(--loss);border-color:var(--loss)}.dots i.nulo{background:var(--void);border-color:var(--void)}.dots i.juego{background:var(--gold);border-color:var(--gold)}
+.dots i.ganando,.dots i.perdiendo,.dots i.juego{animation:htcpulse 1.6s ease-in-out infinite}
+@keyframes htcpulse{50%{opacity:.35}}
+.upd{font-size:12px;color:var(--soft);margin:0 0 4px}
+.legs2{list-style:none;margin:6px 0 0;padding:0}
+.legs2 li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.legs2 .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--deep);border:1px solid var(--line);color:var(--soft);margin-top:2px}
+.legs2 .l-ganado .ic{background:var(--win);border-color:var(--win);color:#04170F}.legs2 .l-perdido .ic{background:var(--loss);border-color:var(--loss);color:#2a0b08}.legs2 .l-nulo .ic{background:var(--void);border-color:var(--void);color:#04170F}
+.legs2 .l-ganando .ic{border-color:var(--win);color:var(--win)}.legs2 .l-perdiendo .ic{border-color:var(--loss);color:var(--loss)}.legs2 .l-juego .ic{border-color:var(--gold);color:var(--gold)}
+.legs2 .pt{display:block;font-size:15px;font-weight:700;line-height:1.3}
+.legs2 .mm{display:block;font-size:14px;color:var(--gold)}
+.legs2 em{display:block;font-style:normal;font-size:12px;color:var(--soft)}
+.legs2 .rt{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.legs2 .rt b{font-size:18px;line-height:1.1;white-space:nowrap}
+.legs2 .rt small{font-size:12px;color:var(--gold);font-weight:700}
+.ls{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1px solid var(--line);color:var(--soft)}
+.ls.ganado{background:var(--win);border-color:var(--win);color:#04170F}.ls.perdido{background:var(--loss);border-color:var(--loss);color:#2a0b08}.ls.nulo{background:var(--void);border-color:var(--void);color:#04170F}
+.ls.ganando{color:var(--win);border-color:var(--win)}.ls.perdiendo{color:#F1A59D;border-color:var(--loss)}.ls.juego{color:var(--gold);border-color:var(--gold)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -271,6 +293,43 @@ function koText(p){const d=nyDate(p.fecha,p.hora);if(!d)return '';const mins=Mat
  if(mins>-120)return `<b>En juego</b> · empezó a las ${esc(p.hora)} NY`;
  return `Terminado · esperando resultado`}
 
+/* combinadas: estado de cada partido (la tarea de cada hora llena estado, marcador, minuto y va) */
+const LEG_LBL={ganado:'Ganado',perdido:'Perdido',nulo:'Nulo',ganando:'Va ganando',perdiendo:'Va perdiendo',juego:'En juego',espera:'Esperando resultado',prox:''};
+const LEG_IC={ganado:'✓',perdido:'✗',nulo:'–',ganando:'●',perdiendo:'●',juego:'●',espera:'…',prox:'◷'};
+const hasLegs=p=>Array.isArray(p&&p.legs)&&p.legs.length>0;
+function h12(h){const m=/^(\d{1,2}):(\d{2})$/.exec(String(h||'').trim());if(!m)return esc(h||'');const H=+m[1];return (H%12||12)+':'+m[2]+(H<12?' am':' pm')}
+function legDay(f){const t=new Date();if(!f||f===ymd(t))return 'hoy';const m=new Date();m.setDate(m.getDate()+1);if(f===ymd(m))return 'mañana';const a=new Date();a.setDate(a.getDate()-1);if(f===ymd(a))return 'ayer';return parse(f).toLocaleDateString('es-US',{weekday:'short',day:'numeric',month:'short'})}
+function legMins(l,p){const d=nyDate(l.fecha||p.fecha,l.hora);return d?Math.round((d-Date.now())/60000):null}
+function legState(l,p){const e=l.estado;if(e==='ganado'||e==='perdido'||e==='nulo')return e;
+ if(p.estado==='ganado')return 'ganado';
+ const mins=legMins(l,p);if(mins==null||mins>0)return 'prox';
+ if(mins>-135&&(l.va==='ganando'||l.va==='perdiendo'))return l.va;
+ if(mins>-135)return 'juego';
+ return 'espera'}
+function legWhen(l,p,s){const mins=legMins(l,p);let w=`${legDay(l.fecha||p.fecha)} · ${h12(l.hora)}`;
+ if(s==='prox'&&mins!=null&&mins>0&&mins<=36*60){const h=Math.floor(mins/60),m=mins%60;w+=` · en ${h?h+' h ':''}${m} min`}return w}
+function legsHtml(p){
+ const L=[...p.legs].sort((a,b)=>((a.fecha||p.fecha)+' '+(a.hora||'')).localeCompare((b.fecha||p.fecha)+' '+(b.hora||'')));
+ const ss=L.map(l=>legState(l,p)),n=L.length,c=s=>ss.filter(x=>x===s).length;
+ const g=c('ganado'),nul=c('nulo'),live=c('ganando')+c('perdiendo')+c('juego'),falta=c('prox')+c('espera'),lost=c('perdido');
+ let st,cl;
+ if(p.estado==='perdido'||lost){st='Perdida';cl='perdida'}
+ else if(p.estado==='ganado'||(g&&g+nul===n)){st='Ganada';cl='ganada'}
+ else if(p.estado==='nulo'){st='Nula';cl='espera'}
+ else if(c('perdiendo')){st='En peligro';cl='peligro'}
+ else if(g||live){st='Sigue viva';cl='viva'}
+ else{st='Por empezar';cl='espera'}
+ const parts=[`${g} de ${n} ganados`];if(live)parts.push(`${live} en juego`);if(falta)parts.push(`${falta} por jugar`);if(nul)parts.push(`${nul} nulo${nul>1?'s':''}`);if(lost)parts.push(`${lost} perdido${lost>1?'s':''}`);
+ return `<div class="lsum"><span class="st ${cl}">${st}</span><span class="dots" aria-hidden="true">${ss.map(s=>`<i class="${s}"></i>`).join('')}</span><span class="lg">${parts.join(' · ')}</span></div>${p.act?`<p class="upd">Actualizado ${esc(p.act)}</p>`:''}
+ <ul class="legs2">${L.map((l,i)=>{const s=ss[i],en=s==='ganando'||s==='perdiendo'||s==='juego',showM=l.marcador&&(en||s==='ganado'||s==='perdido'||s==='nulo');
+ return `<li class="l-${s}"><span class="ic" aria-hidden="true">${LEG_IC[s]}</span><span><span class="pt">${esc(l.partido)}</span><span class="mm">${esc(l.mercado)} · ${num(+l.cuota||0)}</span><em>${esc(l.liga||'')}${l.liga?' · ':''}${legWhen(l,p,s)}</em></span><span class="rt">${showM?`<b>${esc(l.marcador)}</b>`:''}${en&&l.minuto?`<small>${esc(l.minuto)}</small>`:''}${LEG_LBL[s]?`<span class="ls ${s}">${LEG_LBL[s]}</span>`:''}</span></li>`}).join('')}</ul>`}
+function legsBlock(p){return `<div data-legs="${esc(p.id)}">${legsHtml(p)}</div>`}
+function legKo(p){let best=null;for(const l of p.legs){const m=legMins(l,p);if(m!=null&&m>0&&(!best||m<best.m))best={l,m}}
+ if(!best)return '';const h=Math.floor(best.m/60),mm=best.m%60;
+ return `Próximo partido: <b>${esc(best.l.partido)}</b> · ${best.m<=36*60?`en <b>${h?h+' h ':''}${mm} min</b>`:esc(legDay(best.l.fecha||p.fecha))} · ${h12(best.l.hora)} NY`}
+const koFor=p=>hasLegs(p)?legKo(p):koText(p);
+function tickLegs(list){for(const el of $$('[data-ko]')){const p=list.find(x=>x.id===el.dataset.ko);if(p)el.innerHTML=koFor(p)}
+ for(const el of $$('[data-legs]')){const p=list.find(x=>x.id===el.dataset.legs);if(p&&hasLegs(p))el.innerHTML=legsHtml(p)}}
 function valor(p){if(typeof p.valor==='number')return p.valor;const pr=+p.prob,c=+p.cuota;return pr&&c?Math.round((pr/100*c-1)*1000)/10:null}
 function valChip(v){if(v==null||isNaN(v))return '';const c=v>=1?'pos':v>-1?'cero':'neg';return `<span class="val ${c}">${v>=1?'Valor '+sgn(v)+'%':v>-1?'Valor justo':'Sin valor '+sgn(v)+'%'}</span>`}
 function gainTxt(m,c){m=nf(m);c=+c;if(!(m>0)||!(c>1))return '<span class="lg">Escribe un monto para ver cuánto cobras.</span>';return `Si gana cobras <b>${money(m*c)}</b> · ganas <b>+${money(m*(c-1))}</b>`}
@@ -279,8 +338,8 @@ function estadoTxt(p){const e=p.estado||'pendiente';if(e==='pendiente')return ''
 function card(p,priv=false){
  const t=tipoOf(p),prob=Math.max(0,Math.min(100,+p.prob||0)),imp=Math.round(100/(+p.cuota||1));
  const args=Array.isArray(p.argumentos)&&p.argumentos.length?p.argumentos:null;
- const ko=koText(p),m=store.get('calc-'+p.id,'');
- const legs=priv&&Array.isArray(p.legs)&&p.legs.length?`<ul class="legs">${p.legs.map(l=>`<li><span>${esc(l.partido)} · <span style="color:var(--gold)">${esc(l.mercado)}</span></span><em>${esc(l.liga||'')}${l.hora?' · '+esc(l.hora):''}${l.prob?' · '+esc(l.prob)+'%':''}</em><b>${num(+l.cuota||0)}</b></li>`).join('')}</ul>`:'';
+ const ko=koFor(p),m=store.get('calc-'+p.id,'');
+ const legs=priv&&hasLegs(p)?legsBlock(p):'';
  const cps=!priv?[]:t==='stake10'?['telegram','instagram']:t==='regalo'?[p.canal==='instagram'?'instagram':'telegram']:[];
  return `<article class="pk ${t==='stake10'?'s10':''}">
  <div class="pk-h"><span class="bd ${t==='stake10'?'g':''}">${esc(TIPO_ALL[t]||t)}</span>${p.canal&&CANAL[p.canal]?`<span class="bd">${CANAL[p.canal]}</span>`:''}${priv&&p.casa?`<span class="bd">${esc(p.casa)}</span>`:''}${estadoTxt(p)}</div>
@@ -465,7 +524,9 @@ async function load(){
  catch(e){$('#status').textContent=picks.length?'Sin conexión: mostrando los últimos picks guardados.':'No se pudieron cargar los picks. Revisa tu conexión y vuelve a abrir la app.'}}
 load();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){day=ymd(new Date());mday=day;load();if(!$('#v-mio').hidden)openMio()}});
-setInterval(()=>{for(const el of $$('[data-ko]')){const p=picks.find(x=>x.id===el.dataset.ko);if(p)el.innerHTML=koText(p)}},30000);
+setInterval(()=>tickLegs([...picks,...(mio&&Array.isArray(mio.picks)?mio.picks:[])]),30000);
+/* cada 5 min, si la app está abierta, trae los resultados nuevos */
+setInterval(()=>{if(document.hidden)return;load();if(!$('#v-mio').hidden&&mio)openMio()},300000);
 }
 </script>
 </body>
