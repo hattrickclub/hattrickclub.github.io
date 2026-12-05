@@ -1,72 +1,135 @@
 {
-  "generado": "2026-12-04",
-  "links": {},
-  "picks": [
-    {
-      "id": "2026-12-04-stake10",
-      "fecha": "2026-12-04",
-      "hora": "12:30",
-      "liga": "2. Bundesliga",
-      "partido": "Arminia Bielefeld vs Dynamo Dresden",
-      "mercado": "Gana Bielefeld",
-      "cuota": 1.85,
-      "prob": 55,
-      "valor": 1.8,
-      "stake": 3,
-      "tipo": "stake10",
-      "canal": "todos",
-      "orden": 1,
-      "estado": "perdido",
-      "marcador": "0-0",
-      "argumentos": [
-        "Dresden no gana fuera de casa en sus últimos 10 partidos",
-        "Llega con 7 bajas y jugó Copa el martes (1-2 en Stuttgart)",
-        "Bielefeld suma 11 puntos en 6 partidos en casa"
-      ]
-    },
-    {
-      "id": "2026-12-04-regalo-1",
-      "fecha": "2026-12-04",
-      "hora": "15:15",
-      "liga": "Liga Portugal",
-      "partido": "Sporting CP vs Marítimo",
-      "mercado": "Más de 2.5 goles",
-      "cuota": 1.4,
-      "prob": 74,
-      "valor": 3.6,
-      "stake": 5,
-      "tipo": "regalo",
-      "canal": "telegram",
-      "orden": 2,
-      "estado": "ganado",
-      "marcador": "3-2",
-      "argumentos": [
-        "En los últimos 5 partidos de Sporting en casa hubo 17 goles",
-        "Marítimo encaja 2.4 goles por partido en sus últimos 5",
-        "Marítimo llega con 4 derrotas seguidas y 2 sancionados"
-      ]
-    },
-    {
-      "id": "2026-12-04-regalo-2",
-      "fecha": "2026-12-04",
-      "hora": "14:00",
-      "liga": "Eerste Divisie",
-      "partido": "RKC Waalwijk vs Jong AZ",
-      "mercado": "Más de 2.5 goles",
-      "cuota": 1.45,
-      "prob": 70,
-      "valor": 1.5,
-      "stake": 4,
-      "tipo": "regalo",
-      "canal": "instagram",
-      "orden": 3,
-      "estado": "ganado",
-      "marcador": "4-0",
-      "argumentos": [
-        "Los partidos de Jong AZ promedian 4.5 goles esta temporada",
-        "Los de RKC promedian 3.1 goles",
-        "El modelo de las casas también da un 70% de más de 2.5"
-      ]
-    }
-  ]
+ "generado": "2026-12-05",
+ "links": {},
+ "picks": [
+  {
+   "id": "2026-12-04-stake10",
+   "fecha": "2026-12-04",
+   "hora": "12:30",
+   "liga": "2. Bundesliga",
+   "partido": "Arminia Bielefeld vs Dynamo Dresden",
+   "mercado": "Gana Bielefeld",
+   "cuota": 1.85,
+   "prob": 55,
+   "valor": 1.8,
+   "stake": 3,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "perdido",
+   "marcador": "0-0",
+   "argumentos": [
+    "Dresden no gana fuera de casa en sus últimos 10 partidos",
+    "Llega con 7 bajas y jugó Copa el martes (1-2 en Stuttgart)",
+    "Bielefeld suma 11 puntos en 6 partidos en casa"
+   ]
+  },
+  {
+   "id": "2026-12-04-regalo-1",
+   "fecha": "2026-12-04",
+   "hora": "15:15",
+   "liga": "Liga Portugal",
+   "partido": "Sporting CP vs Marítimo",
+   "mercado": "Más de 2.5 goles",
+   "cuota": 1.4,
+   "prob": 74,
+   "valor": 3.6,
+   "stake": 5,
+   "tipo": "regalo",
+   "canal": "telegram",
+   "orden": 2,
+   "estado": "ganado",
+   "marcador": "3-2",
+   "argumentos": [
+    "En los últimos 5 partidos de Sporting en casa hubo 17 goles",
+    "Marítimo encaja 2.4 goles por partido en sus últimos 5",
+    "Marítimo llega con 4 derrotas seguidas y 2 sancionados"
+   ]
+  },
+  {
+   "id": "2026-12-04-regalo-2",
+   "fecha": "2026-12-04",
+   "hora": "14:00",
+   "liga": "Eerste Divisie",
+   "partido": "RKC Waalwijk vs Jong AZ",
+   "mercado": "Más de 2.5 goles",
+   "cuota": 1.45,
+   "prob": 70,
+   "valor": 1.5,
+   "stake": 4,
+   "tipo": "regalo",
+   "canal": "instagram",
+   "orden": 3,
+   "estado": "ganado",
+   "marcador": "4-0",
+   "argumentos": [
+    "Los partidos de Jong AZ promedian 4.5 goles esta temporada",
+    "Los de RKC promedian 3.1 goles",
+    "El modelo de las casas también da un 70% de más de 2.5"
+   ]
+  },
+  {
+   "id": "2026-12-05-stake10",
+   "fecha": "2026-12-05",
+   "hora": "09:30",
+   "liga": "Bundesliga",
+   "partido": "Freiburg vs Hoffenheim",
+   "mercado": "Freiburg más de 1.5 goles (goles del equipo)",
+   "cuota": 1.67,
+   "prob": 64,
+   "valor": 6.9,
+   "stake": 8,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "Freiburg marca 2.8 goles por partido en casa en la liga (14 en 5)",
+    "Hoffenheim llega sin 4 defensas: Kabak sancionado y Hranáč, Hajdari y Gendrey lesionados",
+    "Hoffenheim encaja 2 goles por partido (22 en 11) y perdió 0-4 ante Augsburg en la última jornada"
+   ]
+  },
+  {
+   "id": "2026-12-05-regalo-1",
+   "fecha": "2026-12-05",
+   "hora": "12:30",
+   "liga": "Bundesliga",
+   "partido": "Eintracht Frankfurt vs Werder Bremen",
+   "mercado": "Frankfurt o empate (No · gana Bremen)",
+   "cuota": 1.39,
+   "prob": 75,
+   "valor": 4.3,
+   "stake": 5,
+   "tipo": "regalo",
+   "canal": "telegram",
+   "orden": 2,
+   "estado": "pendiente",
+   "argumentos": [
+    "Frankfurt ganó sus últimos 4 partidos en casa: 10 goles a favor y 3 en contra",
+    "Bremen tiene 7 bajas: Stage, Alvero, Agu, N'Diaye, Musah, Njinmah y Topp",
+    "Bremen ganó solo 1 de sus últimos 8 duelos contra Frankfurt"
+   ]
+  },
+  {
+   "id": "2026-12-05-regalo-2",
+   "fecha": "2026-12-05",
+   "hora": "12:45",
+   "liga": "Eredivisie",
+   "partido": "Sparta Rotterdam vs NEC Nijmegen",
+   "mercado": "Más de 2.5 goles",
+   "cuota": 1.45,
+   "prob": 71,
+   "valor": 3,
+   "stake": 4,
+   "tipo": "regalo",
+   "canal": "instagram",
+   "orden": 3,
+   "estado": "pendiente",
+   "argumentos": [
+    "Los partidos de Sparta promedian 4.3 goles esta temporada (24 a favor y 36 en contra en 14)",
+    "Sparta pasó de 2.5 goles en sus últimos 5 partidos y NEC en 4 de sus últimos 5",
+    "NEC encaja 1.9 goles por partido (26 en 14)"
+   ]
+  }
+ ]
 }
