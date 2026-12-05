@@ -140,6 +140,14 @@ details p{margin:4px 0 0;font-size:15px}
 .lock .err{color:var(--loss);font-size:14px;min-height:20px}
 .lockbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font-size:13px;color:var(--soft)}
 .lockbar button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--soft)}
+
+.own .sel{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-weight:600;cursor:pointer}
+.own .sel input{width:20px;height:20px;accent-color:#E8C766}
+.own button.sh{background:var(--card2);color:var(--ink);border-color:var(--line)}
+.selbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;gap:8px;align-items:center;background:#04170F;border:1px solid var(--gold);border-radius:99px;padding:6px 6px 6px 16px;box-shadow:0 6px 24px #0008;font-size:14px;white-space:nowrap}
+.selbar button{min-height:40px;padding:0 14px;border-radius:99px;border:0;cursor:pointer;font-weight:800;font-size:14px}
+.selbar #selshare{background:var(--gold);color:#062219}
+.selbar #selclr{background:none;color:var(--soft);border:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -216,6 +224,8 @@ details p{margin:4px 0 0;font-size:15px}
 </div>
 </section>
 
+<div class="selbar" id="selbar" hidden><span id="selcount"></span><button id="selshare" type="button">Compartir</button><button id="selclr" type="button">Quitar</button></div>
+
 <div class="foot"><b>+18 · Juega con responsabilidad.</b><br>Son pronósticos y estimaciones, no garantías. Apuesta solo lo que puedas perder.<br>Si el juego deja de ser diversión, llama al 1-800-GAMBLER.</div>
 </div>
 
@@ -285,7 +295,7 @@ function card(p,priv=false){
  <div class="qk">${[5,10,20,50].map(q=>`<button data-q="${q}" data-for="${esc(p.id)}">$${q}</button>`).join('')}</div>
  <div class="out" data-out="${esc(p.id)}">${gainTxt(m,p.cuota)}</div></div>
  ${priv&&p.fundamento?`<details><summary>Por qué</summary><p>${esc(p.fundamento)}</p></details>`:''}
- ${cps.length?`<div class="own">${cps.map(c=>`<button data-copy="${esc(p.id)}" data-canal="${c}">Copiar ${c==='telegram'?'Telegram':'Instagram'}</button>`).join('')}</div>`:''}
+ ${priv&&!PUBLICO.includes(t)?`<div class="own"><label class="sel"><input type="checkbox" data-sel="${esc(p.id)}" ${selIds.has(p.id)?'checked':''}> Elegir</label><button class="sh" data-share1="${esc(p.id)}">Compartir</button></div>`:cps.length?`<div class="own">${cps.map(c=>`<button data-copy="${esc(p.id)}" data-canal="${c}">Copiar ${c==='telegram'?'Telegram':'Instagram'}</button>`).join('')}</div>`:''}
  </article>`}
 
 function dedupe(l){const s=new Set();return l.filter(p=>{const k=(p.partido+'|'+p.mercado).toLowerCase();if(s.has(k))return false;s.add(k);return true})}
@@ -347,6 +357,24 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#share');i
  try{await navigator.clipboard.writeText(SHARE_TXT+'\n'+SHARE_URL);b.textContent='¡Enlace copiado!'}catch(e){b.textContent=SHARE_URL}
  setTimeout(()=>b.textContent=old,2500)});
 
+/* compartir apuestas elegidas de Mi libreta */
+const selIds=new Set();
+const ESTADO_TXT={ganado:'✅ Ganado',perdido:'❌ Perdido',nulo:'➖ Nulo'};
+function shareTxt(p){const t=tipoOf(p);const lab={stake10:'STAKE 10',regalo:'REGALO',combinada:'COMBINADA',semana:'LARGA',vivo:'EN VIVO',personal:'MI APUESTA'}[t]||'PICK';
+ let s=`🏆 HAT TRICK CLUB · ${lab}\n\n${p.liga||''}\n${p.partido||''}\n${p.hora||''} (hora de Nueva York)\n\nMercado: ${p.mercado||''}\nCuota: ${num(+p.cuota||0)}`;
+ if(Array.isArray(p.legs)&&p.legs.length)s+='\n\n'+p.legs.map(l=>`• ${l.partido} · ${l.mercado} · ${num(+l.cuota||0)}`).join('\n');
+ if(Array.isArray(p.argumentos)&&p.argumentos.length)s+='\n\n'+p.argumentos.map(a=>'• '+a).join('\n');
+ if(p.estado&&ESTADO_TXT[p.estado])s+=`\n\nResultado: ${ESTADO_TXT[p.estado]}${p.marcador?' ('+p.marcador+')':''}`;
+ return s}
+const SHARE_FOOT='\n\n+18 · Juega con responsabilidad\nhttps://hattrickclub.github.io';
+async function shareText(txt,btn){if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const old=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='¡Copiado!';setTimeout(()=>btn.textContent=old,1500)}catch(e){let b=document.getElementById('sharebox');if(!b){b=document.createElement('textarea');b.id='sharebox';b.className='copybox';b.readOnly=true;$('#miolist').prepend(b)}b.value=txt;b.focus();b.select()}}
+function updSel(){const n=selIds.size;$('#selbar').hidden=!n||$('#v-mio').hidden;$('#selcount').textContent=n===1?'1 elegida':n+' elegidas'}
+document.addEventListener('change',e=>{const c=e.target.closest('input[data-sel]');if(!c)return;c.checked?selIds.add(c.dataset.sel):selIds.delete(c.dataset.sel);updSel()});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-share1]');if(!b||!mio)return;const p=(mio.picks||[]).find(x=>x.id===b.dataset.share1);if(p)shareText(shareTxt(p)+SHARE_FOOT,b)});
+$('#selshare').addEventListener('click',e=>{if(!mio)return;const l=(mio.picks||[]).filter(p=>selIds.has(p.id));if(l.length)shareText(l.map(shareTxt).join('\n\n— — —\n\n')+SHARE_FOOT,e.currentTarget)});
+$('#selclr').addEventListener('click',()=>{selIds.clear();for(const c of $$('input[data-sel]'))c.checked=false;updSel()});
+
 /* Mi libreta: picks completos, cifrados con la clave de Ivan (privado.json) */
 let mio=null,mday=day;
 const TIPO_ALL={stake10:'Stake 10',regalo:'Regalo',combinada:'Combinada',semana:'Larga',vivo:'En vivo',personal:'Mi apuesta'};
@@ -376,7 +404,7 @@ function renderMio(){if(!mio)return;$('#lock').hidden=true;$('#mio').hidden=fals
 $('#lockf').addEventListener('submit',async e=>{e.preventDefault();const k=normKey($('#clave').value);if(k.length<8){$('#lockerr').textContent='Escribe tu clave completa.';return}
  $('#lockerr').textContent='Abriendo…';
  try{mio=await loadMio(k);store.set('clave',k);$('#clave').value='';renderMio()}catch(err){$('#lockerr').textContent=err&&err.message==='red'?'Sin conexión. Inténtalo de nuevo.':'Clave incorrecta.'}});
-$('#bloq').addEventListener('click',()=>{store.set('clave','');mio=null;showLock()});
+$('#bloq').addEventListener('click',()=>{store.set('clave','');mio=null;selIds.clear();updSel();showLock()});
 $('#mprev').addEventListener('click',()=>{const d=parse(mday);d.setDate(d.getDate()-1);mday=ymd(d);renderMio()});
 $('#mnext').addEventListener('click',()=>{const d=parse(mday);d.setDate(d.getDate()+1);mday=ymd(d);renderMio()});
 function postTxt(p,canal){const t=tipoOf(p),args=Array.isArray(p.argumentos)&&p.argumentos.length?p.argumentos.map(a=>'• '+a).join('\n'):(p.fundamento||'');
@@ -387,7 +415,7 @@ document.addEventListener('click',async e=>{const c=e.target.closest('button[dat
  try{await navigator.clipboard.writeText(txt);c.textContent='¡Copiado!';setTimeout(()=>c.textContent=old,1500)}catch(err){const card=c.closest('.pk');let b=card.querySelector('.copybox');if(!b){b=document.createElement('textarea');b.className='copybox';b.readOnly=true;card.appendChild(b)}b.value=txt;b.focus();b.select()}});
 
 /* pestañas */
-function view(v){for(const b of $$('nav.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);for(const k of ['hoy','calc','rec','mio'])$('#v-'+k).hidden=k!==v;if(v==='mio')openMio();store.set('tab',v);window.scrollTo(0,0)}
+function view(v){for(const b of $$('nav.tabs button'))b.setAttribute('aria-selected',b.dataset.v===v);for(const k of ['hoy','calc','rec','mio'])$('#v-'+k).hidden=k!==v;if(v==='mio')openMio();if(typeof updSel==='function')updSel();store.set('tab',v);window.scrollTo(0,0)}
 for(const b of $$('nav.tabs button'))b.addEventListener('click',()=>view(b.dataset.v));
 {const t=store.get('tab','hoy');view(['hoy','calc','rec','mio'].includes(t)?t:'hoy')}
 $('#prev').addEventListener('click',()=>{const d=parse(day);d.setDate(d.getDate()-1);day=ymd(d);renderHoy()});
