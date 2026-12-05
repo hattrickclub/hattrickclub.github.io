@@ -82,7 +82,8 @@
    "tipo": "stake10",
    "canal": "todos",
    "orden": 1,
-   "estado": "pendiente",
+   "estado": "perdido",
+   "marcador": "1-1",
    "argumentos": [
     "Freiburg marca 2.8 goles por partido en casa en la liga (14 en 5)",
     "Hoffenheim llega sin 4 defensas: Kabak sancionado y Hranáč, Hajdari y Gendrey lesionados",
