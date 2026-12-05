@@ -125,7 +125,8 @@
    "tipo": "regalo",
    "canal": "instagram",
    "orden": 3,
-   "estado": "pendiente",
+   "estado": "ganado",
+   "marcador": "0-3",
    "argumentos": [
     "Los partidos de Sparta promedian 4.3 goles esta temporada (24 a favor y 36 en contra en 14)",
     "Sparta pasó de 2.5 goles en sus últimos 5 partidos y NEC en 4 de sus últimos 5",
