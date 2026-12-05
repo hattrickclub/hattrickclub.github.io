@@ -295,7 +295,7 @@ function card(p,priv=false){
  <div class="qk">${[5,10,20,50].map(q=>`<button data-q="${q}" data-for="${esc(p.id)}">$${q}</button>`).join('')}</div>
  <div class="out" data-out="${esc(p.id)}">${gainTxt(m,p.cuota)}</div></div>
  ${priv&&p.fundamento?`<details><summary>Por qué</summary><p>${esc(p.fundamento)}</p></details>`:''}
- ${priv&&!PUBLICO.includes(t)?`<div class="own"><label class="sel"><input type="checkbox" data-sel="${esc(p.id)}" ${selIds.has(p.id)?'checked':''}> Elegir</label><button class="sh" data-share1="${esc(p.id)}">Compartir</button></div>`:cps.length?`<div class="own">${cps.map(c=>`<button data-copy="${esc(p.id)}" data-canal="${c}">Copiar ${c==='telegram'?'Telegram':'Instagram'}</button>`).join('')}</div>`:''}
+ ${priv&&!PUBLICO.includes(t)?`<div class="own"><label class="sel"><input type="checkbox" data-sel="${esc(p.id)}" ${selIds.has(p.id)?'checked':''}> Elegir</label><button class="sh" data-share1="${esc(p.id)}">Compartir</button></div>`:!priv?`<div class="own"><button class="sh" data-sharepub="${esc(p.id)}">📤 Compartir</button></div>`:cps.length?`<div class="own">${cps.map(c=>`<button data-copy="${esc(p.id)}" data-canal="${c}">Copiar ${c==='telegram'?'Telegram':'Instagram'}</button>`).join('')}</div>`:''}
  </article>`}
 
 function dedupe(l){const s=new Set();return l.filter(p=>{const k=(p.partido+'|'+p.mercado).toLowerCase();if(s.has(k))return false;s.add(k);return true})}
@@ -318,7 +318,7 @@ function renderHoy(){
  const list=dedupe(picks.filter(p=>p.fecha===day&&vis(p)).sort((a,b)=>(+a.orden||9)-(+b.orden||9)));
  let h='';
  if(!list.length)h=`<div class="empty">Todavía no hay picks para este día.<br>Los picks gratis salen cada mañana entre las 8 y las 9 (hora de Nueva York).</div>`;
- for(const s of SECS){const l=list.filter(p=>tipoOf(p)===s.t);if(!l.length)continue;h+=`<h2 class="sec">${s.n}<span>${s.d}</span></h2>`+l.map(card).join('')}
+ for(const s of SECS){const l=list.filter(p=>tipoOf(p)===s.t);if(!l.length)continue;h+=`<h2 class="sec">${s.n}<span>${s.d}</span></h2>`+l.map(p=>card(p)).join('')}
  h+=`<div class="vip"><b>Próximamente · Canal VIP</b><p>Combinadas y la larga del fin de semana, con el mismo registro público de resultados.</p></div>`+INST+`<div style="text-align:center;margin-top:16px"><button class="tg" id="share" type="button">Compartir app</button></div>`;
  $('#hoy').innerHTML=h;renderRec()}
 
@@ -368,9 +368,10 @@ function shareTxt(p){const t=tipoOf(p);const lab={stake10:'STAKE 10',regalo:'REG
  return s}
 const SHARE_FOOT='\n\n+18 · Juega con responsabilidad\nhttps://hattrickclub.github.io';
 async function shareText(txt,btn){if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e&&e.name==='AbortError')return}}
- const old=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='¡Copiado!';setTimeout(()=>btn.textContent=old,1500)}catch(e){let b=document.getElementById('sharebox');if(!b){b=document.createElement('textarea');b.id='sharebox';b.className='copybox';b.readOnly=true;$('#miolist').prepend(b)}b.value=txt;b.focus();b.select()}}
+ const old=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='¡Copiado!';setTimeout(()=>btn.textContent=old,1500)}catch(e){const host=btn.closest('.pk')||$('#miolist');let b=host.querySelector('.copybox');if(!b){b=document.createElement('textarea');b.className='copybox';b.readOnly=true;host.appendChild(b)}b.value=txt;b.focus();b.select()}}
 function updSel(){const n=selIds.size;$('#selbar').hidden=!n||$('#v-mio').hidden;$('#selcount').textContent=n===1?'1 elegida':n+' elegidas'}
 document.addEventListener('change',e=>{const c=e.target.closest('input[data-sel]');if(!c)return;c.checked?selIds.add(c.dataset.sel):selIds.delete(c.dataset.sel);updSel()});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-sharepub]');if(!b)return;const p=picks.find(x=>x.id===b.dataset.sharepub);if(p)shareText(shareTxt(p)+SHARE_FOOT,b)});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-share1]');if(!b||!mio)return;const p=(mio.picks||[]).find(x=>x.id===b.dataset.share1);if(p)shareText(shareTxt(p)+SHARE_FOOT,b)});
 $('#selshare').addEventListener('click',e=>{if(!mio)return;const l=(mio.picks||[]).filter(p=>selIds.has(p.id));if(l.length)shareText(l.map(shareTxt).join('\n\n— — —\n\n')+SHARE_FOOT,e.currentTarget)});
 $('#selclr').addEventListener('click',()=>{selIds.clear();for(const c of $$('input[data-sel]'))c.checked=false;updSel()});
