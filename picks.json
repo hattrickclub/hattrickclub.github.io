@@ -104,7 +104,8 @@
    "tipo": "regalo",
    "canal": "telegram",
    "orden": 2,
-   "estado": "pendiente",
+   "estado": "ganado",
+   "marcador": "2-1",
    "argumentos": [
     "Frankfurt ganó sus últimos 4 partidos en casa: 10 goles a favor y 3 en contra",
     "Bremen tiene 7 bajas: Stage, Alvero, Agu, N'Diaye, Musah, Njinmah y Topp",
