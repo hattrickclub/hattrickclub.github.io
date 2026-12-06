@@ -1,29 +1,7 @@
 {
- "generado": "2026-12-05",
+ "generado": "2026-12-06",
  "links": {},
  "picks": [
-  {
-   "id": "2026-12-04-stake10",
-   "fecha": "2026-12-04",
-   "hora": "12:30",
-   "liga": "2. Bundesliga",
-   "partido": "Arminia Bielefeld vs Dynamo Dresden",
-   "mercado": "Gana Bielefeld",
-   "cuota": 1.85,
-   "prob": 55,
-   "valor": 1.8,
-   "stake": 3,
-   "tipo": "stake10",
-   "canal": "todos",
-   "orden": 1,
-   "estado": "perdido",
-   "marcador": "0-0",
-   "argumentos": [
-    "Dresden no gana fuera de casa en sus últimos 10 partidos",
-    "Llega con 7 bajas y jugó Copa el martes (1-2 en Stuttgart)",
-    "Bielefeld suma 11 puntos en 6 partidos en casa"
-   ]
-  },
   {
    "id": "2026-12-04-regalo-1",
    "fecha": "2026-12-04",
@@ -69,25 +47,25 @@
    ]
   },
   {
-   "id": "2026-12-05-stake10",
-   "fecha": "2026-12-05",
-   "hora": "09:30",
-   "liga": "Bundesliga",
-   "partido": "Freiburg vs Hoffenheim",
-   "mercado": "Freiburg más de 1.5 goles (goles del equipo)",
-   "cuota": 1.67,
-   "prob": 64,
-   "valor": 6.9,
-   "stake": 8,
+   "id": "2026-12-04-stake10",
+   "fecha": "2026-12-04",
+   "hora": "12:30",
+   "liga": "2. Bundesliga",
+   "partido": "Arminia Bielefeld vs Dynamo Dresden",
+   "mercado": "Gana Bielefeld",
+   "cuota": 1.85,
+   "prob": 55,
+   "valor": 1.8,
+   "stake": 3,
    "tipo": "stake10",
    "canal": "todos",
    "orden": 1,
    "estado": "perdido",
-   "marcador": "1-1",
+   "marcador": "0-0",
    "argumentos": [
-    "Freiburg marca 2.8 goles por partido en casa en la liga (14 en 5)",
-    "Hoffenheim llega sin 4 defensas: Kabak sancionado y Hranáč, Hajdari y Gendrey lesionados",
-    "Hoffenheim encaja 2 goles por partido (22 en 11) y perdió 0-4 ante Augsburg en la última jornada"
+    "Dresden no gana fuera de casa en sus últimos 10 partidos",
+    "Llega con 7 bajas y jugó Copa el martes (1-2 en Stuttgart)",
+    "Bielefeld suma 11 puntos en 6 partidos en casa"
    ]
   },
   {
@@ -135,24 +113,25 @@
    ]
   },
   {
-   "id": "2026-12-06-stake10",
-   "fecha": "2026-12-06",
-   "hora": "11:30",
-   "liga": "Premier League",
-   "partido": "Tottenham vs Arsenal",
-   "mercado": "Menos de 2.5 goles",
-   "cuota": 1.92,
-   "prob": 57,
-   "valor": 9.6,
+   "id": "2026-12-05-stake10",
+   "fecha": "2026-12-05",
+   "hora": "09:30",
+   "liga": "Bundesliga",
+   "partido": "Freiburg vs Hoffenheim",
+   "mercado": "Freiburg más de 1.5 goles (goles del equipo)",
+   "cuota": 1.67,
+   "prob": 64,
+   "valor": 6.9,
    "stake": 8,
    "tipo": "stake10",
    "canal": "todos",
    "orden": 1,
-   "estado": "pendiente",
+   "estado": "perdido",
+   "marcador": "1-1",
    "argumentos": [
-    "Son las 2 mejores defensas de la tabla: Arsenal recibe 10 goles en 13 y Tottenham 12 en 13",
-    "A Tottenham le faltan 5 atacantes (Simons, Tel, Odobert, Mudryk y Savio) y a Arsenal, Saka y Zubimendi",
-    "Arsenal empató 5 de sus últimos 6 partidos, con 1.5 goles a favor por partido"
+    "Freiburg marca 2.8 goles por partido en casa en la liga (14 en 5)",
+    "Hoffenheim llega sin 4 defensas: Kabak sancionado y Hranáč, Hajdari y Gendrey lesionados",
+    "Hoffenheim encaja 2 goles por partido (22 en 11) y perdió 0-4 ante Augsburg en la última jornada"
    ]
   },
   {
@@ -195,6 +174,27 @@
     "Los partidos de los dos promediaron 3.5 goles en sus últimos 10",
     "Twente marca 2.8 goles por partido fuera y Go Ahead recibe 2.3 por partido esta temporada",
     "A Twente le faltan su central Nijstad (sancionado) y su portero Unnerstall; el último duelo terminó 1-4"
+   ]
+  },
+  {
+   "id": "2026-12-06-stake10",
+   "fecha": "2026-12-06",
+   "hora": "11:30",
+   "liga": "Premier League",
+   "partido": "Tottenham vs Arsenal",
+   "mercado": "Menos de 2.5 goles",
+   "cuota": 1.92,
+   "prob": 57,
+   "valor": 9.6,
+   "stake": 8,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "Son las 2 mejores defensas de la tabla: Arsenal recibe 10 goles en 13 y Tottenham 12 en 13",
+    "A Tottenham le faltan 5 atacantes (Simons, Tel, Odobert, Mudryk y Savio) y a Arsenal, Saka y Zubimendi",
+    "Arsenal empató 5 de sus últimos 6 partidos, con 1.5 goles a favor por partido"
    ]
   }
  ]
