@@ -169,7 +169,8 @@
    "tipo": "regalo",
    "canal": "instagram",
    "orden": 3,
-   "estado": "pendiente",
+   "estado": "ganado",
+   "marcador": "3-2",
    "argumentos": [
     "Los partidos de los dos promediaron 3.5 goles en sus últimos 10",
     "Twente marca 2.8 goles por partido fuera y Go Ahead recibe 2.3 por partido esta temporada",
