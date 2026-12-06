@@ -133,6 +133,69 @@
     "Sparta pasó de 2.5 goles en sus últimos 5 partidos y NEC en 4 de sus últimos 5",
     "NEC encaja 1.9 goles por partido (26 en 14)"
    ]
+  },
+  {
+   "id": "2026-12-06-stake10",
+   "fecha": "2026-12-06",
+   "hora": "11:30",
+   "liga": "Premier League",
+   "partido": "Tottenham vs Arsenal",
+   "mercado": "Menos de 2.5 goles",
+   "cuota": 1.92,
+   "prob": 57,
+   "valor": 9.6,
+   "stake": 8,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "Son las 2 mejores defensas de la tabla: Arsenal recibe 10 goles en 13 y Tottenham 12 en 13",
+    "A Tottenham le faltan 5 atacantes (Simons, Tel, Odobert, Mudryk y Savio) y a Arsenal, Saka y Zubimendi",
+    "Arsenal empató 5 de sus últimos 6 partidos, con 1.5 goles a favor por partido"
+   ]
+  },
+  {
+   "id": "2026-12-06-regalo-1",
+   "fecha": "2026-12-06",
+   "hora": "12:30",
+   "liga": "LaLiga",
+   "partido": "Getafe vs Valencia",
+   "mercado": "Menos de 2.5 goles",
+   "cuota": 1.47,
+   "prob": 70,
+   "valor": 2.9,
+   "stake": 6,
+   "tipo": "regalo",
+   "canal": "telegram",
+   "orden": 2,
+   "estado": "pendiente",
+   "argumentos": [
+    "Son los 2 peores ataques de LaLiga: Getafe 8 goles en 14 partidos y Valencia 10",
+    "A Valencia le faltan Canós, Dieng y D. López, y Guido Rodríguez está sancionado",
+    "Getafe solo marca 0.5 goles por partido fuera y Valencia recibe 0.4 en sus últimos 5 fuera"
+   ]
+  },
+  {
+   "id": "2026-12-06-regalo-2",
+   "fecha": "2026-12-06",
+   "hora": "08:30",
+   "liga": "Eredivisie",
+   "partido": "Go Ahead Eagles vs Twente",
+   "mercado": "Más de 2.5 goles",
+   "cuota": 1.41,
+   "prob": 74,
+   "valor": 4.2,
+   "stake": 6,
+   "tipo": "regalo",
+   "canal": "instagram",
+   "orden": 3,
+   "estado": "pendiente",
+   "argumentos": [
+    "Los partidos de los dos promediaron 3.5 goles en sus últimos 10",
+    "Twente marca 2.8 goles por partido fuera y Go Ahead recibe 2.3 por partido esta temporada",
+    "A Twente le faltan su central Nijstad (sancionado) y su portero Unnerstall; el último duelo terminó 1-4"
+   ]
   }
  ]
 }
