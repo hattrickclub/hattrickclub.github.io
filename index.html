@@ -275,8 +275,8 @@ const store={get(k,d){try{const v=localStorage.getItem('htc-'+k);return v==null?
 let picks=[],links={},day=ymd(new Date()),rp='30';
 const PUBLICO=['stake10','regalo'];
 const tipoOf=p=>p.tipo==='pick'||!p.tipo?'regalo':p.tipo;
-const vis=p=>PUBLICO.includes(tipoOf(p));
-const TIPO={stake10:'Stake 10',regalo:'Regalo'};
+const vis=p=>PUBLICO.includes(tipoOf(p))||(tipoOf(p)==='vip'&&!!p.publico);
+const TIPO={stake10:'Stake 10',regalo:'Regalo',vip:'Regalo VIP'};
 const CANAL={todos:'Telegram e Instagram',telegram:'Telegram',instagram:'Instagram'};
 const isLink=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u);
 
@@ -339,10 +339,10 @@ function card(p,priv=false){
  const t=tipoOf(p),prob=Math.max(0,Math.min(100,+p.prob||0)),imp=Math.round(100/(+p.cuota||1));
  const args=Array.isArray(p.argumentos)&&p.argumentos.length?p.argumentos:null;
  const ko=koFor(p),m=store.get('calc-'+p.id,'');
- const legs=priv&&hasLegs(p)?legsBlock(p):'';
+ const legs=(priv||t==='vip')&&hasLegs(p)?legsBlock(p):'';
  const cps=!priv?[]:t==='stake10'?['telegram','instagram']:t==='regalo'?[p.canal==='instagram'?'instagram':'telegram']:[];
  return `<article class="pk ${t==='stake10'?'s10':''}">
- <div class="pk-h"><span class="bd ${t==='stake10'?'g':''}">${esc(TIPO_ALL[t]||t)}</span>${p.canal&&CANAL[p.canal]?`<span class="bd">${CANAL[p.canal]}</span>`:''}${priv&&p.casa?`<span class="bd">${esc(p.casa)}</span>`:''}${estadoTxt(p)}</div>
+ <div class="pk-h"><span class="bd ${t==='stake10'||t==='vip'?'g':''}">${esc((priv?TIPO_ALL[t]:TIPO[t])||TIPO_ALL[t]||t)}</span>${p.canal&&CANAL[p.canal]?`<span class="bd">${CANAL[p.canal]}</span>`:''}${priv&&p.casa?`<span class="bd">${esc(p.casa)}</span>`:''}${estadoTxt(p)}</div>
  <div class="lg">${esc(p.liga)}</div>
  <h3>${esc(p.partido)}</h3>
  <div class="mk"><div class="m">${esc(p.mercado)}</div><div class="o">${num(+p.cuota||0)}<small>cuota · stake ${esc(p.stake||1)}/10</small></div></div>
@@ -358,7 +358,7 @@ function card(p,priv=false){
  </article>`}
 
 function dedupe(l){const s=new Set();return l.filter(p=>{const k=(p.partido+'|'+p.mercado).toLowerCase();if(s.has(k))return false;s.add(k);return true})}
-const SECS=[{t:'stake10',n:'Stake 10',d:'el pick fuerte del día'},{t:'regalo',n:'Regalos',d:'uno para Telegram, otro para Instagram'}];
+const SECS=[{t:'stake10',n:'Stake 10',d:'el pick fuerte del día'},{t:'regalo',n:'Regalos',d:'uno para Telegram, otro para Instagram'},{t:'vip',n:'Regalo VIP',d:'combo de 1 partido, de regalo'}];
 const resolved=l=>l.filter(p=>p.estado==='ganado'||p.estado==='perdido');
 function units(p){const s=+p.stake||1,c=+p.cuota||1;return p.estado==='ganado'?s*(c-1):p.estado==='perdido'?-s:0}
 
@@ -438,8 +438,8 @@ $('#selclr').addEventListener('click',()=>{selIds.clear();for(const c of $$('inp
 
 /* Mi libreta: picks completos, cifrados con la clave de Ivan (privado.json) */
 let mio=null,mday=day;
-const TIPO_ALL={stake10:'Stake 10',regalo:'Regalo',combinada:'Combinada',semana:'Larga',vivo:'En vivo',personal:'Mi apuesta'};
-const SECS_ALL=[{t:'stake10',n:'Stake 10',d:'gratis a Telegram e Instagram'},{t:'regalo',n:'Regalos',d:'uno para cada canal'},{t:'combinada',n:'Combinadas',d:'solo tú'},{t:'semana',n:'Larga de 3-4 días',d:'lotería · solo tú'},{t:'vivo',n:'En vivo',d:'solo si se da la situación'},{t:'personal',n:'Mis apuestas',d:'lo que jugué'}];
+const TIPO_ALL={stake10:'Stake 10',regalo:'Regalo',vip:'VIP',combinada:'Combinada',semana:'Larga',vivo:'En vivo',personal:'Mi apuesta'};
+const SECS_ALL=[{t:'stake10',n:'Stake 10',d:'gratis a Telegram e Instagram'},{t:'regalo',n:'Regalos',d:'uno para cada canal'},{t:'combinada',n:'Combinada',d:'2 partidos · solo tú'},{t:'vip',n:'VIP',d:'combo de 1 partido · solo tú o de regalo'},{t:'semana',n:'Larga de 3-4 días',d:'lotería · solo tú'},{t:'vivo',n:'En vivo',d:'solo si se da la situación'},{t:'personal',n:'Mis apuestas',d:'lo que jugué'}];
 const normKey=k=>String(k||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function decryptBox(o,pass){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
