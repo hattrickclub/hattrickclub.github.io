@@ -298,6 +298,8 @@ function koText(p){const d=nyDate(p.fecha,p.hora);if(!d)return '';const mins=Mat
 const LEG_LBL={ganado:'Ganado',perdido:'Perdido',nulo:'Nulo',ganando:'Va ganando',perdiendo:'Va perdiendo',juego:'En juego',espera:'Esperando resultado',prox:''};
 const LEG_IC={ganado:'✓',perdido:'✗',nulo:'–',ganando:'●',perdiendo:'●',juego:'●',espera:'…',prox:'◷'};
 const hasLegs=p=>Array.isArray(p&&p.legs)&&p.legs.length>0;
+/* una larga o combinada se ve todos los días que cubre, desde el día del reporte hasta su último partido */
+const onDay=(p,d)=>{if(p.fecha===d)return true;if(!hasLegs(p))return false;const m=/^\d{4}-\d{2}-\d{2}/.exec(p.id||''),fs=p.legs.map(l=>l.fecha||p.fecha).concat(p.fecha,m?m[0]:p.fecha).sort();return d>=fs[0]&&d<=fs[fs.length-1]};
 function h12(h){const m=/^(\d{1,2}):(\d{2})$/.exec(String(h||'').trim());if(!m)return esc(h||'');const H=+m[1];return (H%12||12)+':'+m[2]+(H<12?' am':' pm')}
 function legDay(f){const t=new Date();if(!f||f===ymd(t))return 'hoy';const m=new Date();m.setDate(m.getDate()+1);if(f===ymd(m))return 'mañana';const a=new Date();a.setDate(a.getDate()-1);if(f===ymd(a))return 'ayer';return parse(f).toLocaleDateString('es-US',{weekday:'short',day:'numeric',month:'short'})}
 function legMins(l,p){const d=nyDate(l.fecha||p.fecha,l.hora);return d?Math.round((d-Date.now())/60000):null}
@@ -387,7 +389,7 @@ const INST=`<details class="inst"><summary>Ponla en tu celular como app</summary
 function renderHoy(){
  const today=ymd(new Date());
  $('#dayl').innerHTML=`${day===today?'Hoy':esc(fmtDay(day).split(',')[0])}<small>${esc(fmtDay(day))}</small>`;
- const list=dedupe(picks.filter(p=>p.fecha===day&&vis(p)).sort((a,b)=>(+a.orden||9)-(+b.orden||9)));
+ const list=dedupe(picks.filter(p=>onDay(p,day)&&vis(p)).sort((a,b)=>(+a.orden||9)-(+b.orden||9)));
  let h='';
  if(!list.length)h=`<div class="empty">Todavía no hay picks para este día.<br>Los picks del día siguiente salen cada noche antes de las 10 pm (hora de Nueva York).</div>`;
  for(const s of SECS){const l=list.filter(p=>tipoOf(p)===s.t);if(!l.length)continue;h+=`<h2 class="sec">${s.n}<span>${s.d}</span></h2>`+l.map(p=>card(p)).join('')}
@@ -471,7 +473,7 @@ function renderMio(){if(!mio)return;$('#lock').hidden=true;$('#mio').hidden=fals
  $('#miorec').innerHTML=byT.length?byT.map(t=>`<div><b>${t.n?t.g+'/'+t.n:'—'}</b><span>${esc(t.k)} · ${sgn(t.u)} u · 30 días</span></div>`).join(''):'';
  const today=ymd(new Date());
  $('#mdayl').innerHTML=`${mday===today?'Hoy':esc(fmtDay(mday).split(',')[0])}<small>${esc(fmtDay(mday))}</small>`;
- const list=all.filter(p=>p.fecha===mday).sort((x,y)=>(+x.orden||9)-(+y.orden||9));
+ const list=all.filter(p=>onDay(p,mday)).sort((x,y)=>(+x.orden||9)-(+y.orden||9));
  let h='';if(!list.length)h=`<div class="empty">No hay apuestas guardadas para este día.</div>`;
  for(const s of SECS_ALL){const g=list.filter(p=>tipoOf(p)===s.t);if(!g.length)continue;h+=`<h2 class="sec">${s.n}<span>${s.d}</span></h2>`+g.map(p=>card(p,true)).join('')}
  $('#miolist').innerHTML=h}
