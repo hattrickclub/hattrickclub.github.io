@@ -215,7 +215,8 @@
    "tipo": "regalo",
    "canal": "todos",
    "orden": 2,
-   "estado": "pendiente",
+   "estado": "ganado",
+   "marcador": "2-1",
    "argumentos": [
     "Sassuolo perdió sus últimos 5 partidos fuera y suma 0.2 puntos por partido en los últimos 10",
     "Sassuolo tiene 5 bajas (Koné, Leysen, Boloca, Turati, Adzic) y recibe 2.4 goles por partido (31 en 13)",
