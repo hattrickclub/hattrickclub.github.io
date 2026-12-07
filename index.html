@@ -170,6 +170,7 @@ details p{margin:4px 0 0;font-size:15px}
 .ls{font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1px solid var(--line);color:var(--soft)}
 .ls.ganado{background:var(--win);border-color:var(--win);color:#04170F}.ls.perdido{background:var(--loss);border-color:var(--loss);color:#2a0b08}.ls.nulo{background:var(--void);border-color:var(--void);color:#04170F}
 .ls.ganando{color:var(--win);border-color:var(--win)}.ls.perdiendo{color:#F1A59D;border-color:var(--loss)}.ls.juego{color:var(--gold);border-color:var(--gold)}
+.cmin{margin-top:10px;font-size:14px;color:var(--soft)}.cmin b{color:var(--gold)}.cmin.anu{color:var(--gold)}.clv{margin-top:4px;font-size:13px;color:var(--soft)}.clv.pos{color:var(--win)}.clv.neg{color:#F1A59D}.bd.anulado{background:#3a3420;color:var(--gold);border-color:var(--gold2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -315,7 +316,7 @@ function legsHtml(p){
  let st,cl;
  if(p.estado==='perdido'||lost){st='Perdida';cl='perdida'}
  else if(p.estado==='ganado'||(g&&g+nul===n)){st='Ganada';cl='ganada'}
- else if(p.estado==='nulo'){st='Nula';cl='espera'}
+ else if(p.estado==='nulo'||p.estado==='anulado'){st=p.estado==='anulado'?'Anulada':'Nula';cl='espera'}
  else if(c('perdiendo')){st='En peligro';cl='peligro'}
  else if(g||live){st='Sigue viva';cl='viva'}
  else{st='Por empezar';cl='espera'}
@@ -330,10 +331,20 @@ function legKo(p){let best=null;for(const l of p.legs){const m=legMins(l,p);if(m
 const koFor=p=>hasLegs(p)?legKo(p):koText(p);
 function tickLegs(list){for(const el of $$('[data-ko]')){const p=list.find(x=>x.id===el.dataset.ko);if(p)el.innerHTML=koFor(p)}
  for(const el of $$('[data-legs]')){const p=list.find(x=>x.id===el.dataset.legs);if(p&&hasLegs(p))el.innerHTML=legsHtml(p)}}
+/* precio: cuota mínima con valor, anulados y comparación con el cierre */
+function precioTxt(p){const m=+p.cuota_min,c=+p.cuota,z=+p.cuota_cierre,e=p.estado||'pendiente';let h='';
+ if(m>1&&e==='pendiente')h+=`<div class="cmin">Juega solo a <b>${num(m)}</b> o más. Si la cuota bajó de ahí, ya no tiene valor: no la juegues.</div>`;
+ if(e==='anulado')h+=`<div class="cmin anu">Anulado antes del partido${p.motivo?': '+esc(p.motivo):''}. No se juega y no cuenta en el récord.</div>`;
+ if(z>1&&c>1&&e!=='anulado'){const d=(c/z-1)*100;h+=`<div class="clv ${d>0?'pos':d<0?'neg':''}">Cierre ${num(z)} · ${d>0?'le ganamos al cierre':d<0?'el cierre fue mejor':'igual al cierre'} (${sgn(d)}%)</div>`}
+ return h}
+function clvBox(l){const c=l.filter(p=>+p.cuota_cierre>1&&+p.cuota>1&&p.estado!=='anulado');
+ if(!c.length)return `<h2 class="sec">Precio de cierre<span>aún sin datos</span></h2><div class="box"><p class="lg" style="margin:0">Aquí verás si publicamos a mejor cuota que la del cierre del mercado: es la prueba más rápida de que hay ventaja real, aunque un día se pierda.</p></div>`;
+ const w=c.filter(p=>+p.cuota>+p.cuota_cierre).length,avg=c.reduce((s,p)=>s+(+p.cuota/+p.cuota_cierre-1),0)/c.length*100;
+ return `<h2 class="sec">Precio de cierre<span>${c.length} picks medidos</span></h2><div class="big"><div><b>${Math.round(100*w/c.length)}%</b><span>le ganamos al cierre · ${w} de ${c.length}</span></div><div><b class="${avg>0?'pos':avg<0?'neg':''}">${sgn(avg)}%</b><span>diferencia media con el cierre</span></div></div>`}
 function valor(p){if(typeof p.valor==='number')return p.valor;const pr=+p.prob,c=+p.cuota;return pr&&c?Math.round((pr/100*c-1)*1000)/10:null}
 function valChip(v){if(v==null||isNaN(v))return '';const c=v>=1?'pos':v>-1?'cero':'neg';return `<span class="val ${c}">${v>=1?'Valor '+sgn(v)+'%':v>-1?'Valor justo':'Sin valor '+sgn(v)+'%'}</span>`}
 function gainTxt(m,c){m=nf(m);c=+c;if(!(m>0)||!(c>1))return '<span class="lg">Escribe un monto para ver cuánto cobras.</span>';return `Si gana cobras <b>${money(m*c)}</b> · ganas <b>+${money(m*(c-1))}</b>`}
-function estadoTxt(p){const e=p.estado||'pendiente';if(e==='pendiente')return '';return `<span class="bd ${esc(e)} r">${{ganado:'Ganado',perdido:'Perdido',nulo:'Nulo'}[e]||esc(e)}${p.marcador?' · '+esc(p.marcador):''}</span>`}
+function estadoTxt(p){const e=p.estado||'pendiente';if(e==='pendiente')return '';return `<span class="bd ${esc(e)} r">${{ganado:'Ganado',perdido:'Perdido',nulo:'Nulo',anulado:'Anulado · no jugar'}[e]||esc(e)}${p.marcador?' · '+esc(p.marcador):''}</span>`}
 
 function card(p,priv=false){
  const t=tipoOf(p),prob=Math.max(0,Math.min(100,+p.prob||0)),imp=Math.round(100/(+p.cuota||1));
@@ -346,6 +357,7 @@ function card(p,priv=false){
  <div class="lg">${esc(p.liga)}</div>
  <h3>${esc(p.partido)}</h3>
  <div class="mk"><div class="m">${esc(p.mercado)}</div><div class="o">${num(+p.cuota||0)}<small>cuota · stake ${esc(p.stake||1)}/10</small></div></div>
+${precioTxt(p)}
  ${ko?`<div class="ko" data-ko="${esc(p.id)}">${ko}</div>`:''}
  ${args?`<ul class="args">${args.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>`:''}
  ${legs}
@@ -369,7 +381,7 @@ function renderRec(){
  const w=x=>x.filter(p=>p.estado==='ganado').length,u=l.reduce((s,p)=>s+units(p),0);
  $('#rec').innerHTML=`<div><b>${s10.length?w(s10)+'/'+s10.length:'—'}</b><span>Stake 10 · 30 días</span></div><div><b>${rg.length?w(rg)+'/'+rg.length:'—'}</b><span>Regalos · 30 días</span></div><div><b class="${u>0?'pos':u<0?'neg':''}">${s10.length+rg.length?sgn(u)+' u':'—'}</b><span>unidades · 30 días</span></div>`}
 
-const REGLAS=`<details class="inst"><summary>Nuestras reglas · cómo elegimos cada pick</summary><ol><li><b>Solo con valor.</b> Publicamos cuando nuestra probabilidad es mayor que la que pide la cuota. Si la cuota paga poco para el riesgo, no sale.</li><li><b>Stake 10 exigente.</b> Solo sale con un valor de +4% o más. Si ningún partido llega, ese día no hay Stake 10: preferimos no jugar a jugar mal.</li><li><b>Análisis completo.</b> Cada partido pasa 10 puntos: qué se juega cada equipo, forma en casa y fuera, enfrentamientos, bajas y alineaciones, localía, calendario, cuotas y qué tendría que pasar para perder.</li><li><b>Cualquier liga, con datos.</b> Buscamos en ligas grandes y pequeñas, sobre todo las más goleadoras, pero solo donde hay datos fiables de esta temporada.</li><li><b>Mercados reales.</b> Nunca inventamos una apuesta: solo publicamos mercados que existen y se pueden jugar.</li><li><b>Récord transparente.</b> Ganados y perdidos quedan en la pestaña Récord. No se borra nada.</li><li><b>Cuida tu banca.</b> Arriesga 1-2% de tu banca por pick (Stake 10, máximo 2%). Nunca persigas pérdidas.</li></ol><p>Son estimaciones, no garantías. Ninguna apuesta es segura. +18 · Juega con responsabilidad.</p></details>`;
+const REGLAS=`<details class="inst"><summary>Nuestras reglas · cómo elegimos cada pick</summary><ol><li><b>Solo con valor.</b> Publicamos cuando nuestra probabilidad es mayor que la que pide la cuota. Si la cuota paga poco para el riesgo, no sale.</li><li><b>Stake 10 exigente.</b> Solo sale con un valor de +4% o más. Si ningún partido llega, ese día no hay Stake 10: preferimos no jugar a jugar mal.</li><li><b>Análisis completo.</b> Cada partido pasa 10 puntos: qué se juega cada equipo, forma en casa y fuera, enfrentamientos, bajas y alineaciones, localía, calendario, cuotas y qué tendría que pasar para perder.</li><li><b>Cualquier liga, con datos.</b> Buscamos en ligas grandes y pequeñas, sobre todo las más goleadoras, pero solo donde hay datos fiables de esta temporada.</li><li><b>Mercados reales.</b> Nunca inventamos una apuesta: solo publicamos mercados que existen y se pueden jugar.</li><li><b>Cuota mínima.</b> Cada pick dice a qué cuota mínima tiene valor. Si cuando vas a apostar pagan menos, no lo juegues.</li><li><b>Revisión antes del partido.</b> Cerca del inicio revisamos alineaciones y precio. Si falta un jugador clave o la cuota ya no tiene valor, el pick se anula: se avisa y no cuenta en el récord.</li><li><b>Medimos el precio de cierre.</b> Comparamos nuestra cuota con la del cierre del mercado. Ganarle al cierre de forma constante es la mejor señal de ventaja real.</li><li><b>Récord transparente.</b> Ganados y perdidos quedan en la pestaña Récord. No se borra nada.</li><li><b>Cuida tu banca.</b> Arriesga 1-2% de tu banca por pick (Stake 10, máximo 2%) y no más de 5% en un mismo día. Nunca persigas pérdidas.</li></ol><p>Son estimaciones, no garantías. Ninguna apuesta es segura. +18 · Juega con responsabilidad.</p></details>`;
 const INST=`<details class="inst"><summary>Ponla en tu celular como app</summary><h4>iPhone (Safari)</h4><ol><li>Abre este enlace en <b>Safari</b> (si lo abriste desde Telegram o Instagram, toca los tres puntos y elige “Abrir en Safari”).</li><li>Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Baja y toca <b>“Agregar a pantalla de inicio”</b>.</li><li>Deja el nombre <b>Hat Trick Club</b> y toca <b>Agregar</b>.</li></ol><h4>Android (Chrome)</h4><ol><li>Abre este enlace en <b>Chrome</b>.</li><li>Toca el menú de los <b>tres puntos</b> arriba a la derecha.</li><li>Toca <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b>.</li><li>Confirma con <b>Instalar</b> o <b>Agregar</b>.</li></ol><p>Queda el escudo de Hat Trick Club en tu pantalla y la app se abre a pantalla completa, sin barras del navegador. Es gratis y no ocupa espacio.</p></details>`;
 
 function renderHoy(){
@@ -396,10 +408,11 @@ function renderStats(){
  for(const p of [...l].sort((a,b)=>b.fecha.localeCompare(a.fecha)||(+a.orden||9)-(+b.orden||9)).slice(0,200)){
   if(p.fecha!==last){hist+=`<p class="dh">${esc(fmtDay(p.fecha))}</p>`;last=p.fecha}
   const e=p.estado||'pendiente';
-  hist+=`<div class="hr"><span class="t">${esc(p.partido)}</span><span class="s">${esc(TIPO[tipoOf(p)])} · ${esc(p.mercado)} · ${num(+p.cuota||0)}</span><span class="e"><span class="bd ${esc(e)}">${{ganado:'Ganado',perdido:'Perdido',nulo:'Nulo',pendiente:'Pendiente'}[e]||esc(e)}</span>${p.marcador?`<small>${esc(p.marcador)}</small>`:''}</span></div>`}
+  hist+=`<div class="hr"><span class="t">${esc(p.partido)}</span><span class="s">${esc(TIPO[tipoOf(p)])} · ${esc(p.mercado)} · ${num(+p.cuota||0)}</span><span class="e"><span class="bd ${esc(e)}">${{ganado:'Ganado',perdido:'Perdido',nulo:'Nulo',anulado:'Anulado',pendiente:'Pendiente'}[e]||esc(e)}</span>${p.marcador?`<small>${esc(p.marcador)}</small>`:''}</span></div>`}
  $('#stats').innerHTML=`<div class="big"><div class="w"><b class="${u<0?'neg':''}">${sgn(u)} u</b><span>unidades ganadas · stake × (cuota − 1) si gana, − stake si pierde</span></div>
  <div><b>${r.length?Math.round(100*g/r.length)+'%':'—'}</b><span>acierto · ${g} de ${r.length}</span></div><div><b class="${u>0?'pos':u<0?'neg':''}">${st?sgn(100*u/st)+'%':'—'}</b><span>ROI sobre lo apostado</span></div>
  ${byT.map(t=>`<div><b>${t.n?t.g+'/'+t.n:'—'}</b><span>${esc(t.k)} · ${sgn(t.u)} u</span></div>`).join('')}</div>
+ ${clvBox(l)}
  <h2 class="sec">Por día<span>últimos ${dk.length}</span></h2><div class="box bars">${dk.map(k=>`<div class="bar"><span>${esc(parse(k).toLocaleDateString('es-US',{weekday:'short',day:'numeric'}))}</span><span class="t"><i style="width:${Math.round(100*Math.abs(days[k])/mx)}%;background:${days[k]<0?'var(--loss)':'var(--gold)'}"></i></span><b class="${days[k]>0?'pos':days[k]<0?'neg':''}">${sgn(days[k])}</b></div>`).join('')}</div>
  <h2 class="sec">Todos los resultados<span>buenos y malos</span></h2><div>${hist}</div>`}
 
@@ -419,9 +432,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('#share');i
 
 /* compartir apuestas elegidas de Mi libreta */
 const selIds=new Set();
-const ESTADO_TXT={ganado:'✅ Ganado',perdido:'❌ Perdido',nulo:'➖ Nulo'};
+const ESTADO_TXT={ganado:'✅ Ganado',perdido:'❌ Perdido',nulo:'➖ Nulo',anulado:'⛔ Anulado antes del partido (no se jugó)'};
 function shareTxt(p){const t=tipoOf(p);const lab={stake10:'STAKE 10',regalo:'REGALO',combinada:'COMBINADA',semana:'LARGA',vivo:'EN VIVO',personal:'MI APUESTA'}[t]||'PICK';
- let s=`🏆 HAT TRICK CLUB · ${lab}\n\n${p.liga||''}\n${p.partido||''}\n${p.hora||''} (hora de Nueva York)\n\nMercado: ${p.mercado||''}\nCuota: ${num(+p.cuota||0)}`;
+ let s=`🏆 HAT TRICK CLUB · ${lab}\n\n${p.liga||''}\n${p.partido||''}\n${p.hora||''} (hora de Nueva York)\n\nMercado: ${p.mercado||''}\nCuota: ${num(+p.cuota||0)}${+p.cuota_min>1?`\nJuega solo a ${num(+p.cuota_min)} o más`:''}`;
  if(Array.isArray(p.legs)&&p.legs.length)s+='\n\n'+p.legs.map(l=>`• ${l.partido} · ${l.mercado} · ${num(+l.cuota||0)}`).join('\n');
  if(Array.isArray(p.argumentos)&&p.argumentos.length)s+='\n\n'+p.argumentos.map(a=>'• '+a).join('\n');
  if(p.estado&&ESTADO_TXT[p.estado])s+=`\n\nResultado: ${ESTADO_TXT[p.estado]}${p.marcador?' ('+p.marcador+')':''}`;
@@ -469,7 +482,7 @@ $('#bloq').addEventListener('click',()=>{store.set('clave','');mio=null;selIds.c
 $('#mprev').addEventListener('click',()=>{const d=parse(mday);d.setDate(d.getDate()-1);mday=ymd(d);renderMio()});
 $('#mnext').addEventListener('click',()=>{const d=parse(mday);d.setDate(d.getDate()+1);mday=ymd(d);renderMio()});
 function postTxt(p,canal){const t=tipoOf(p),args=Array.isArray(p.argumentos)&&p.argumentos.length?p.argumentos.map(a=>'• '+a).join('\n'):(p.fundamento||'');
- let s=`🏆 HAT TRICK CLUB · ${t==='stake10'?'STAKE 10':'REGALO'}\n\n${p.liga||''}\n${p.partido||''}\n${p.hora||''} (hora de Nueva York)\n\nMercado: ${p.mercado||''}\nCuota de referencia: ${num(+p.cuota||0)}\nStake: ${p.stake||1}/10\n\n${args}\n\n+18 · Juega con responsabilidad`;
+ let s=`🏆 HAT TRICK CLUB · ${t==='stake10'?'STAKE 10':'REGALO'}\n\n${p.liga||''}\n${p.partido||''}\n${p.hora||''} (hora de Nueva York)\n\nMercado: ${p.mercado||''}\nCuota de referencia: ${num(+p.cuota||0)}${+p.cuota_min>1?`\nJuega solo a ${num(+p.cuota_min)} o más`:''}\nStake: ${p.stake||1}/10\n\n${args}\n\n+18 · Juega con responsabilidad`;
  if(canal==='instagram')s+=`\n\n#HatTrickClub #pronosticos #futbol #apuestasdeportivas`;return s}
 document.addEventListener('click',async e=>{const c=e.target.closest('button[data-copy]');if(!c||!mio)return;const p=(mio.picks||[]).find(x=>x.id===c.dataset.copy);if(!p)return;
  const txt=postTxt(p,c.dataset.canal),old=c.textContent;
