@@ -285,7 +285,8 @@
    "tipo": "regalo",
    "canal": "instagram",
    "orden": 3,
-   "estado": "pendiente",
+   "estado": "ganado",
+   "marcador": "3-2",
    "argumentos": [
     "Feyenoord lleva 9 partidos sin ganar y perdió sus últimos 8 partidos europeos fuera",
     "Feyenoord solo marcó 4 goles en 5 partidos de Champions y llega sin Zechiël, su goleador en el torneo",
