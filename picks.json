@@ -3,6 +3,28 @@
  "links": {},
  "picks": [
   {
+   "id": "2026-12-04-stake10",
+   "fecha": "2026-12-04",
+   "hora": "12:30",
+   "liga": "2. Bundesliga",
+   "partido": "Arminia Bielefeld vs Dynamo Dresden",
+   "mercado": "Gana Bielefeld",
+   "cuota": 1.85,
+   "prob": 55,
+   "valor": 1.8,
+   "stake": 3,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "perdido",
+   "marcador": "0-0",
+   "argumentos": [
+    "Dresden no gana fuera de casa en sus últimos 10 partidos",
+    "Llega con 7 bajas y jugó Copa el martes (1-2 en Stuttgart)",
+    "Bielefeld suma 11 puntos en 6 partidos en casa"
+   ]
+  },
+  {
    "id": "2026-12-04-regalo-1",
    "fecha": "2026-12-04",
    "hora": "15:15",
@@ -47,25 +69,25 @@
    ]
   },
   {
-   "id": "2026-12-04-stake10",
-   "fecha": "2026-12-04",
-   "hora": "12:30",
-   "liga": "2. Bundesliga",
-   "partido": "Arminia Bielefeld vs Dynamo Dresden",
-   "mercado": "Gana Bielefeld",
-   "cuota": 1.85,
-   "prob": 55,
-   "valor": 1.8,
-   "stake": 3,
+   "id": "2026-12-05-stake10",
+   "fecha": "2026-12-05",
+   "hora": "09:30",
+   "liga": "Bundesliga",
+   "partido": "Freiburg vs Hoffenheim",
+   "mercado": "Freiburg más de 1.5 goles (goles del equipo)",
+   "cuota": 1.67,
+   "prob": 64,
+   "valor": 6.9,
+   "stake": 8,
    "tipo": "stake10",
    "canal": "todos",
    "orden": 1,
    "estado": "perdido",
-   "marcador": "0-0",
+   "marcador": "1-1",
    "argumentos": [
-    "Dresden no gana fuera de casa en sus últimos 10 partidos",
-    "Llega con 7 bajas y jugó Copa el martes (1-2 en Stuttgart)",
-    "Bielefeld suma 11 puntos en 6 partidos en casa"
+    "Freiburg marca 2.8 goles por partido en casa en la liga (14 en 5)",
+    "Hoffenheim llega sin 4 defensas: Kabak sancionado y Hranáč, Hajdari y Gendrey lesionados",
+    "Hoffenheim encaja 2 goles por partido (22 en 11) y perdió 0-4 ante Augsburg en la última jornada"
    ]
   },
   {
@@ -113,25 +135,25 @@
    ]
   },
   {
-   "id": "2026-12-05-stake10",
-   "fecha": "2026-12-05",
-   "hora": "09:30",
-   "liga": "Bundesliga",
-   "partido": "Freiburg vs Hoffenheim",
-   "mercado": "Freiburg más de 1.5 goles (goles del equipo)",
-   "cuota": 1.67,
-   "prob": 64,
-   "valor": 6.9,
+   "id": "2026-12-06-stake10",
+   "fecha": "2026-12-06",
+   "hora": "11:30",
+   "liga": "Premier League",
+   "partido": "Tottenham vs Arsenal",
+   "mercado": "Menos de 2.5 goles",
+   "cuota": 1.92,
+   "prob": 57,
+   "valor": 9.6,
    "stake": 8,
    "tipo": "stake10",
    "canal": "todos",
    "orden": 1,
-   "estado": "perdido",
+   "estado": "ganado",
    "marcador": "1-1",
    "argumentos": [
-    "Freiburg marca 2.8 goles por partido en casa en la liga (14 en 5)",
-    "Hoffenheim llega sin 4 defensas: Kabak sancionado y Hranáč, Hajdari y Gendrey lesionados",
-    "Hoffenheim encaja 2 goles por partido (22 en 11) y perdió 0-4 ante Augsburg en la última jornada"
+    "Son las 2 mejores defensas de la tabla: Arsenal recibe 10 goles en 13 y Tottenham 12 en 13",
+    "A Tottenham le faltan 5 atacantes (Simons, Tel, Odobert, Mudryk y Savio) y a Arsenal, Saka y Zubimendi",
+    "Arsenal empató 5 de sus últimos 6 partidos, con 1.5 goles a favor por partido"
    ]
   },
   {
@@ -179,28 +201,6 @@
    ]
   },
   {
-   "id": "2026-12-06-stake10",
-   "fecha": "2026-12-06",
-   "hora": "11:30",
-   "liga": "Premier League",
-   "partido": "Tottenham vs Arsenal",
-   "mercado": "Menos de 2.5 goles",
-   "cuota": 1.92,
-   "prob": 57,
-   "valor": 9.6,
-   "stake": 8,
-   "tipo": "stake10",
-   "canal": "todos",
-   "orden": 1,
-   "estado": "ganado",
-   "marcador": "1-1",
-   "argumentos": [
-    "Son las 2 mejores defensas de la tabla: Arsenal recibe 10 goles en 13 y Tottenham 12 en 13",
-    "A Tottenham le faltan 5 atacantes (Simons, Tel, Odobert, Mudryk y Savio) y a Arsenal, Saka y Zubimendi",
-    "Arsenal empató 5 de sus últimos 6 partidos, con 1.5 goles a favor por partido"
-   ]
-  },
-  {
    "id": "2026-12-07-regalo-1",
    "fecha": "2026-12-07",
    "hora": "12:30",
@@ -224,6 +224,29 @@
    ]
   },
   {
+   "id": "2026-12-08-stake10",
+   "fecha": "2026-12-08",
+   "hora": "14:45",
+   "liga": "EFL Championship",
+   "partido": "West Brom vs Cardiff City",
+   "mercado": "Gana West Brom",
+   "cuota": 1.67,
+   "cuota_min": 1.58,
+   "cuota_cierre": 1.67,
+   "prob": 66,
+   "valor": 10.2,
+   "stake": 8,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "West Brom es 2º (38 pts) y ganó 4 de sus últimos 5, con 19 goles a favor y 9 en contra",
+    "Cardiff fuera: 0 victorias en sus últimos 5 (4 goles a favor y 12 en contra) y 19 goles encajados en la temporada como visitante",
+    "A Cardiff le faltan 3 defensas (Ng, Lawlor y Chambers); Osho e Isaak Davies son duda"
+   ]
+  },
+  {
    "id": "2026-12-08-regalo-1",
    "fecha": "2026-12-08",
    "hora": "15:00",
@@ -232,6 +255,7 @@
    "mercado": "Gana Birmingham",
    "cuota": 1.49,
    "cuota_min": 1.41,
+   "cuota_cierre": 1.44,
    "prob": 72,
    "valor": 7.3,
    "stake": 6,
@@ -266,28 +290,6 @@
     "Feyenoord lleva 9 partidos sin ganar y perdió sus últimos 8 partidos europeos fuera",
     "Feyenoord solo marcó 4 goles en 5 partidos de Champions y llega sin Zechiël, su goleador en el torneo",
     "Viking en casa en Champions: invicto (2 victorias y 1 empate), con 3 o más goles en cada partido"
-   ]
-  },
-  {
-   "id": "2026-12-08-stake10",
-   "fecha": "2026-12-08",
-   "hora": "14:45",
-   "liga": "EFL Championship",
-   "partido": "West Brom vs Cardiff City",
-   "mercado": "Gana West Brom",
-   "cuota": 1.67,
-   "cuota_min": 1.58,
-   "prob": 66,
-   "valor": 10.2,
-   "stake": 8,
-   "tipo": "stake10",
-   "canal": "todos",
-   "orden": 1,
-   "estado": "pendiente",
-   "argumentos": [
-    "West Brom es 2º (38 pts) y ganó 4 de sus últimos 5, con 19 goles a favor y 9 en contra",
-    "Cardiff fuera: 0 victorias en sus últimos 5 (4 goles a favor y 12 en contra) y 19 goles encajados en la temporada como visitante",
-    "A Cardiff le faltan 3 defensas (Ng, Lawlor y Chambers); Osho e Isaak Davies son duda"
    ]
   }
  ]
