@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-07",
+ "generado": "2026-12-08",
  "links": {},
  "picks": [
   {
@@ -221,6 +221,72 @@
     "Sassuolo perdió sus últimos 5 partidos fuera y suma 0.2 puntos por partido en los últimos 10",
     "Sassuolo tiene 5 bajas (Koné, Leysen, Boloca, Turati, Adzic) y recibe 2.4 goles por partido (31 en 13)",
     "Venezia en casa saca 1.17 puntos por partido en sus últimos 6 y es un duelo directo por no descender"
+   ]
+  },
+  {
+   "id": "2026-12-08-stake10",
+   "fecha": "2026-12-08",
+   "hora": "14:45",
+   "liga": "EFL Championship",
+   "partido": "West Brom vs Cardiff City",
+   "mercado": "Gana West Brom",
+   "cuota": 1.67,
+   "cuota_min": 1.58,
+   "prob": 66,
+   "valor": 10.2,
+   "stake": 8,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "West Brom es 2º (38 pts) y ganó 4 de sus últimos 5, con 19 goles a favor y 9 en contra",
+    "Cardiff fuera: 0 victorias en sus últimos 5 (4 goles a favor y 12 en contra) y 19 goles encajados en la temporada como visitante",
+    "A Cardiff le faltan 3 defensas (Ng, Lawlor y Chambers); Osho e Isaak Davies son duda"
+   ]
+  },
+  {
+   "id": "2026-12-08-regalo-1",
+   "fecha": "2026-12-08",
+   "hora": "15:00",
+   "liga": "EFL Championship",
+   "partido": "Birmingham City vs Watford",
+   "mercado": "Gana Birmingham",
+   "cuota": 1.49,
+   "cuota_min": 1.41,
+   "prob": 72,
+   "valor": 7.3,
+   "stake": 6,
+   "tipo": "regalo",
+   "canal": "telegram",
+   "orden": 2,
+   "estado": "pendiente",
+   "argumentos": [
+    "Birmingham en casa: 21 goles a favor y 12 en contra en 9 partidos",
+    "Watford no ha ganado fuera en toda la temporada: 4 goles a favor y 18 en contra, y no marcó en 6 salidas",
+    "A Watford le faltan sus delanteros Antonio y Chikovani, Diatta y Ngakia; Payero estaba sancionado"
+   ]
+  },
+  {
+   "id": "2026-12-08-regalo-2",
+   "fecha": "2026-12-08",
+   "hora": "12:45",
+   "liga": "Champions League",
+   "partido": "Viking vs Feyenoord",
+   "mercado": "Viking o empate (No · gana Feyenoord)",
+   "cuota": 1.52,
+   "cuota_min": 1.43,
+   "prob": 71,
+   "valor": 7.9,
+   "stake": 5,
+   "tipo": "regalo",
+   "canal": "instagram",
+   "orden": 3,
+   "estado": "pendiente",
+   "argumentos": [
+    "Feyenoord lleva 9 partidos sin ganar y perdió sus últimos 8 partidos europeos fuera",
+    "Feyenoord solo marcó 4 goles en 5 partidos de Champions y llega sin Zechiël, su goleador en el torneo",
+    "Viking en casa en Champions: invicto (2 victorias y 1 empate), con 3 o más goles en cada partido"
    ]
   }
  ]
