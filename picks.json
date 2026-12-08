@@ -224,28 +224,6 @@
    ]
   },
   {
-   "id": "2026-12-08-stake10",
-   "fecha": "2026-12-08",
-   "hora": "14:45",
-   "liga": "EFL Championship",
-   "partido": "West Brom vs Cardiff City",
-   "mercado": "Gana West Brom",
-   "cuota": 1.67,
-   "cuota_min": 1.58,
-   "prob": 66,
-   "valor": 10.2,
-   "stake": 8,
-   "tipo": "stake10",
-   "canal": "todos",
-   "orden": 1,
-   "estado": "pendiente",
-   "argumentos": [
-    "West Brom es 2º (38 pts) y ganó 4 de sus últimos 5, con 19 goles a favor y 9 en contra",
-    "Cardiff fuera: 0 victorias en sus últimos 5 (4 goles a favor y 12 en contra) y 19 goles encajados en la temporada como visitante",
-    "A Cardiff le faltan 3 defensas (Ng, Lawlor y Chambers); Osho e Isaak Davies son duda"
-   ]
-  },
-  {
    "id": "2026-12-08-regalo-1",
    "fecha": "2026-12-08",
    "hora": "15:00",
@@ -276,6 +254,7 @@
    "mercado": "Viking o empate (No · gana Feyenoord)",
    "cuota": 1.52,
    "cuota_min": 1.43,
+   "cuota_cierre": 1.52,
    "prob": 71,
    "valor": 7.9,
    "stake": 5,
@@ -287,6 +266,28 @@
     "Feyenoord lleva 9 partidos sin ganar y perdió sus últimos 8 partidos europeos fuera",
     "Feyenoord solo marcó 4 goles en 5 partidos de Champions y llega sin Zechiël, su goleador en el torneo",
     "Viking en casa en Champions: invicto (2 victorias y 1 empate), con 3 o más goles en cada partido"
+   ]
+  },
+  {
+   "id": "2026-12-08-stake10",
+   "fecha": "2026-12-08",
+   "hora": "14:45",
+   "liga": "EFL Championship",
+   "partido": "West Brom vs Cardiff City",
+   "mercado": "Gana West Brom",
+   "cuota": 1.67,
+   "cuota_min": 1.58,
+   "prob": 66,
+   "valor": 10.2,
+   "stake": 8,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "West Brom es 2º (38 pts) y ganó 4 de sus últimos 5, con 19 goles a favor y 9 en contra",
+    "Cardiff fuera: 0 victorias en sus últimos 5 (4 goles a favor y 12 en contra) y 19 goles encajados en la temporada como visitante",
+    "A Cardiff le faltan 3 defensas (Ng, Lawlor y Chambers); Osho e Isaak Davies son duda"
    ]
   }
  ]
