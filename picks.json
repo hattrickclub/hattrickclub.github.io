@@ -25,28 +25,6 @@
    ]
   },
   {
-   "id": "2026-12-04-regalo-2",
-   "fecha": "2026-12-04",
-   "hora": "14:00",
-   "liga": "Eerste Divisie",
-   "partido": "RKC Waalwijk vs Jong AZ",
-   "mercado": "Más de 2.5 goles",
-   "cuota": 1.45,
-   "prob": 70,
-   "valor": 1.5,
-   "stake": 4,
-   "tipo": "regalo",
-   "canal": "instagram",
-   "orden": 3,
-   "estado": "ganado",
-   "marcador": "4-0",
-   "argumentos": [
-    "Los partidos de Jong AZ promedian 4.5 goles esta temporada",
-    "Los de RKC promedian 3.1 goles",
-    "El modelo de las casas también da un 70% de más de 2.5"
-   ]
-  },
-  {
    "id": "2026-12-04-regalo-1",
    "fecha": "2026-12-04",
    "hora": "15:15",
@@ -66,6 +44,28 @@
     "En los últimos 5 partidos de Sporting en casa hubo 17 goles",
     "Marítimo encaja 2.4 goles por partido en sus últimos 5",
     "Marítimo llega con 4 derrotas seguidas y 2 sancionados"
+   ]
+  },
+  {
+   "id": "2026-12-04-regalo-2",
+   "fecha": "2026-12-04",
+   "hora": "14:00",
+   "liga": "Eerste Divisie",
+   "partido": "RKC Waalwijk vs Jong AZ",
+   "mercado": "Más de 2.5 goles",
+   "cuota": 1.45,
+   "prob": 70,
+   "valor": 1.5,
+   "stake": 4,
+   "tipo": "regalo",
+   "canal": "instagram",
+   "orden": 3,
+   "estado": "ganado",
+   "marcador": "4-0",
+   "argumentos": [
+    "Los partidos de Jong AZ promedian 4.5 goles esta temporada",
+    "Los de RKC promedian 3.1 goles",
+    "El modelo de las casas también da un 70% de más de 2.5"
    ]
   },
   {
@@ -135,28 +135,6 @@
    ]
   },
   {
-   "id": "2026-12-06-regalo-2",
-   "fecha": "2026-12-06",
-   "hora": "08:30",
-   "liga": "Eredivisie",
-   "partido": "Go Ahead Eagles vs Twente",
-   "mercado": "Más de 2.5 goles",
-   "cuota": 1.41,
-   "prob": 74,
-   "valor": 4.2,
-   "stake": 6,
-   "tipo": "regalo",
-   "canal": "instagram",
-   "orden": 3,
-   "estado": "ganado",
-   "marcador": "3-2",
-   "argumentos": [
-    "Los partidos de los dos promediaron 3.5 goles en sus últimos 10",
-    "Twente marca 2.8 goles por partido fuera y Go Ahead recibe 2.3 por partido esta temporada",
-    "A Twente le faltan su central Nijstad (sancionado) y su portero Unnerstall; el último duelo terminó 1-4"
-   ]
-  },
-  {
    "id": "2026-12-06-stake10",
    "fecha": "2026-12-06",
    "hora": "11:30",
@@ -201,6 +179,28 @@
    ]
   },
   {
+   "id": "2026-12-06-regalo-2",
+   "fecha": "2026-12-06",
+   "hora": "08:30",
+   "liga": "Eredivisie",
+   "partido": "Go Ahead Eagles vs Twente",
+   "mercado": "Más de 2.5 goles",
+   "cuota": 1.41,
+   "prob": 74,
+   "valor": 4.2,
+   "stake": 6,
+   "tipo": "regalo",
+   "canal": "instagram",
+   "orden": 3,
+   "estado": "ganado",
+   "marcador": "3-2",
+   "argumentos": [
+    "Los partidos de los dos promediaron 3.5 goles en sus últimos 10",
+    "Twente marca 2.8 goles por partido fuera y Go Ahead recibe 2.3 por partido esta temporada",
+    "A Twente le faltan su central Nijstad (sancionado) y su portero Unnerstall; el último duelo terminó 1-4"
+   ]
+  },
+  {
    "id": "2026-12-07-regalo-1",
    "fecha": "2026-12-07",
    "hora": "12:30",
@@ -221,30 +221,6 @@
     "Sassuolo perdió sus últimos 5 partidos fuera y suma 0.2 puntos por partido en los últimos 10",
     "Sassuolo tiene 5 bajas (Koné, Leysen, Boloca, Turati, Adzic) y recibe 2.4 goles por partido (31 en 13)",
     "Venezia en casa saca 1.17 puntos por partido en sus últimos 6 y es un duelo directo por no descender"
-   ]
-  },
-  {
-   "id": "2026-12-08-regalo-2",
-   "fecha": "2026-12-08",
-   "hora": "12:45",
-   "liga": "Champions League",
-   "partido": "Viking vs Feyenoord",
-   "mercado": "Viking o empate (No · gana Feyenoord)",
-   "cuota": 1.52,
-   "cuota_min": 1.43,
-   "cuota_cierre": 1.52,
-   "prob": 71,
-   "valor": 7.9,
-   "stake": 5,
-   "tipo": "regalo",
-   "canal": "instagram",
-   "orden": 3,
-   "estado": "ganado",
-   "marcador": "3-2",
-   "argumentos": [
-    "Feyenoord lleva 9 partidos sin ganar y perdió sus últimos 8 partidos europeos fuera",
-    "Feyenoord solo marcó 4 goles en 5 partidos de Champions y llega sin Zechiël, su goleador en el torneo",
-    "Viking en casa en Champions: invicto (2 victorias y 1 empate), con 3 o más goles en cada partido"
    ]
   },
   {
@@ -296,6 +272,30 @@
    ]
   },
   {
+   "id": "2026-12-08-regalo-2",
+   "fecha": "2026-12-08",
+   "hora": "12:45",
+   "liga": "Champions League",
+   "partido": "Viking vs Feyenoord",
+   "mercado": "Viking o empate (No · gana Feyenoord)",
+   "cuota": 1.52,
+   "cuota_min": 1.43,
+   "cuota_cierre": 1.52,
+   "prob": 71,
+   "valor": 7.9,
+   "stake": 5,
+   "tipo": "regalo",
+   "canal": "instagram",
+   "orden": 3,
+   "estado": "ganado",
+   "marcador": "3-2",
+   "argumentos": [
+    "Feyenoord lleva 9 partidos sin ganar y perdió sus últimos 8 partidos europeos fuera",
+    "Feyenoord solo marcó 4 goles en 5 partidos de Champions y llega sin Zechiël, su goleador en el torneo",
+    "Viking en casa en Champions: invicto (2 victorias y 1 empate), con 3 o más goles en cada partido"
+   ]
+  },
+  {
    "id": "2026-12-10-regalo-1",
    "fecha": "2026-12-10",
    "hora": "21:00",
@@ -319,6 +319,29 @@
    ]
   },
   {
+   "id": "2026-12-11-stake10",
+   "fecha": "2026-12-11",
+   "hora": "03:40",
+   "liga": "A-League Men (Australia)",
+   "partido": "Adelaide United vs Macarthur FC",
+   "mercado": "Más de 2.5 goles",
+   "cuota": 1.8,
+   "cuota_min": 1.7,
+   "prob": 62,
+   "valor": 11.6,
+   "stake": 7,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "perdido",
+   "marcador": "0-1",
+   "argumentos": [
+    "Adelaide es último: 14 goles recibidos en 5 partidos y los 5 pasaron de 2.5 goles",
+    "En los últimos 8 cara a cara hubo 33 goles (4.1 por partido)",
+    "Adelaide no deja su arco en cero hace 10 partidos y su goleador Burkitt sale desde el banco; Stamatelopoulos (Macarthur) marcó en sus últimos 3"
+   ]
+  },
+  {
    "id": "2026-12-11-regalo-1",
    "fecha": "2026-12-11",
    "hora": "03:00",
@@ -333,7 +356,8 @@
    "tipo": "regalo",
    "canal": "telegram",
    "orden": 2,
-   "estado": "pendiente",
+   "estado": "perdido",
+   "marcador": "1-2 / 0-1",
    "argumentos": [
     "Perth ganó sus 2 partidos en casa (4-0 y 2-1) y 4 de sus 6 partidos pasaron de 2.5 goles",
     "Newcastle F lleva 2 goles en 4 partidos y Wanderers F 5 en 4: partido de pocos goles",
@@ -361,29 +385,6 @@
     "Adelaide F marcó 3 goles en 5 partidos y sus últimos 3 duelos con Sydney F fueron 0-0, 0-0 y 2-2",
     "En 6 de los últimos 7 partidos de Preston hubo más de 2.5 goles; su delantero Brooks es el goleador del torneo con 8",
     "Es una final y South Melbourne tuvo la mejor defensa: solo jugar si la combinada paga 1.85 o más"
-   ]
-  },
-  {
-   "id": "2026-12-11-stake10",
-   "fecha": "2026-12-11",
-   "hora": "03:40",
-   "liga": "A-League Men (Australia)",
-   "partido": "Adelaide United vs Macarthur FC",
-   "mercado": "Más de 2.5 goles",
-   "cuota": 1.8,
-   "cuota_min": 1.7,
-   "prob": 62,
-   "valor": 11.6,
-   "stake": 7,
-   "tipo": "stake10",
-   "canal": "todos",
-   "orden": 1,
-   "estado": "perdido",
-   "marcador": "0-1",
-   "argumentos": [
-    "Adelaide es último: 14 goles recibidos en 5 partidos y los 5 pasaron de 2.5 goles",
-    "En los últimos 8 cara a cara hubo 33 goles (4.1 por partido)",
-    "Adelaide no deja su arco en cero hace 10 partidos y su goleador Burkitt sale desde el banco; Stamatelopoulos (Macarthur) marcó en sus últimos 3"
    ]
   }
  ]
