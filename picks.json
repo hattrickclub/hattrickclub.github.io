@@ -310,7 +310,8 @@
    "tipo": "regalo",
    "canal": "telegram",
    "orden": 2,
-   "estado": "pendiente",
+   "estado": "ganado",
+   "marcador": "2-1",
    "argumentos": [
     "Los partidos de Cruz Azul promediaron 3.8 goles en la fase regular (37 a favor y 27 en contra en 17)",
     "En la liguilla, 7 de los 8 partidos de los dos tuvieron 2 goles o más (2-0, 2-2, 2-1, 4-0, 1-1, 4-1, 2-1)",
@@ -376,7 +377,8 @@
    "tipo": "stake10",
    "canal": "todos",
    "orden": 1,
-   "estado": "pendiente",
+   "estado": "perdido",
+   "marcador": "0-1",
    "argumentos": [
     "Adelaide es último: 14 goles recibidos en 5 partidos y los 5 pasaron de 2.5 goles",
     "En los últimos 8 cara a cara hubo 33 goles (4.1 por partido)",
