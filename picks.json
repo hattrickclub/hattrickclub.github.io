@@ -342,6 +342,28 @@
    ]
   },
   {
+   "id": "2026-12-11-eerste-stake10",
+   "fecha": "2026-12-11",
+   "hora": "14:00",
+   "liga": "Eerste Divisie (Países Bajos)",
+   "partido": "Jong Ajax vs MVV Maastricht",
+   "mercado": "Ambos marcan + Más de 2.5 goles",
+   "cuota": 1.85,
+   "cuota_min": 1.62,
+   "prob": 65,
+   "valor": 20.3,
+   "stake": 7,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "Jong Ajax no pierde en todo el segundo periodo (4 victorias y 4 empates) y Ünüvar lleva 11 goles",
+    "Jong Ajax recibe 2.1 goles por partido en casa y MVV recibe 2.4 fuera",
+    "Es el partido con más goles esperados de la jornada (cerca de 3.9)"
+   ]
+  },
+  {
    "id": "2026-12-11-regalo-1",
    "fecha": "2026-12-11",
    "hora": "03:00",
@@ -365,6 +387,28 @@
    ]
   },
   {
+   "id": "2026-12-11-eerste-regalo-1",
+   "fecha": "2026-12-11",
+   "hora": "14:00",
+   "liga": "Eerste Divisie (Países Bajos)",
+   "partido": "Vitesse vs Helmond Sport",
+   "mercado": "Ambos marcan: Sí",
+   "cuota": 1.5,
+   "cuota_min": 1.45,
+   "prob": 72,
+   "valor": 8,
+   "stake": 5,
+   "tipo": "regalo",
+   "canal": "telegram",
+   "orden": 2,
+   "estado": "pendiente",
+   "argumentos": [
+    "Helmond no ha sacado ningún punto fuera (7 derrotas) y recibe 3.3 goles por partido como visitante",
+    "Vitesse lleva 5 derrotas seguidas y recibe 1.9 goles por partido en casa",
+    "Helmond marca 1.4 goles por partido fuera pese a perder"
+   ]
+  },
+  {
    "id": "2026-12-11-regalo-2",
    "fecha": "2026-12-11",
    "hora": "00:50",
@@ -385,6 +429,28 @@
     "Adelaide F marcó 3 goles en 5 partidos y sus últimos 3 duelos con Sydney F fueron 0-0, 0-0 y 2-2",
     "En 6 de los últimos 7 partidos de Preston hubo más de 2.5 goles; su delantero Brooks es el goleador del torneo con 8",
     "Es una final y South Melbourne tuvo la mejor defensa: solo jugar si la combinada paga 1.85 o más"
+   ]
+  },
+  {
+   "id": "2026-12-11-eerste-regalo-2",
+   "fecha": "2026-12-11",
+   "hora": "14:00",
+   "liga": "Eerste Divisie (Países Bajos)",
+   "partido": "Almere City vs VVV-Venlo",
+   "mercado": "Ambos marcan: Sí",
+   "cuota": 1.55,
+   "cuota_min": 1.5,
+   "prob": 70,
+   "valor": 8.5,
+   "stake": 5,
+   "tipo": "regalo",
+   "canal": "instagram",
+   "orden": 3,
+   "estado": "pendiente",
+   "argumentos": [
+    "VVV es el visitante más goleador: 21 goles en 9 partidos fuera",
+    "Almere marca 2.1 goles por partido en casa",
+    "Almere perdió sus últimos 3 partidos y VVV recibe 1.6 goles por partido fuera"
    ]
   }
  ]
