@@ -356,7 +356,8 @@
    "tipo": "stake10",
    "canal": "todos",
    "orden": 1,
-   "estado": "pendiente",
+   "estado": "ganado",
+   "marcador": "4-1",
    "argumentos": [
     "Jong Ajax no pierde en todo el segundo periodo (4 victorias y 4 empates) y Ünüvar lleva 11 goles",
     "Jong Ajax recibe 2.1 goles por partido en casa y MVV recibe 2.4 fuera",
@@ -401,7 +402,8 @@
    "tipo": "regalo",
    "canal": "telegram",
    "orden": 2,
-   "estado": "pendiente",
+   "estado": "perdido",
+   "marcador": "4-0",
    "argumentos": [
     "Helmond no ha sacado ningún punto fuera (7 derrotas) y recibe 3.3 goles por partido como visitante",
     "Vitesse lleva 5 derrotas seguidas y recibe 1.9 goles por partido en casa",
@@ -446,7 +448,8 @@
    "tipo": "regalo",
    "canal": "instagram",
    "orden": 3,
-   "estado": "pendiente",
+   "estado": "ganado",
+   "marcador": "6-2",
    "argumentos": [
     "VVV es el visitante más goleador: 21 goles en 9 partidos fuera",
     "Almere marca 2.1 goles por partido en casa",
