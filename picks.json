@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-11",
+ "generado": "2026-12-12",
  "links": {},
  "picks": [
   {
@@ -487,6 +487,7 @@
    "mercado": "Blackburn o empate (No · gana Derby)",
    "cuota": 1.41,
    "cuota_min": 1.39,
+   "cuota_cierre": 1.39,
    "prob": 73,
    "valor": 2.9,
    "stake": 5,
