@@ -319,29 +319,6 @@
    ]
   },
   {
-   "id": "2026-12-11-stake10",
-   "fecha": "2026-12-11",
-   "hora": "03:40",
-   "liga": "A-League Men (Australia)",
-   "partido": "Adelaide United vs Macarthur FC",
-   "mercado": "Más de 2.5 goles",
-   "cuota": 1.8,
-   "cuota_min": 1.7,
-   "prob": 62,
-   "valor": 11.6,
-   "stake": 7,
-   "tipo": "stake10",
-   "canal": "todos",
-   "orden": 1,
-   "estado": "perdido",
-   "marcador": "0-1",
-   "argumentos": [
-    "Adelaide es último: 14 goles recibidos en 5 partidos y los 5 pasaron de 2.5 goles",
-    "En los últimos 8 cara a cara hubo 33 goles (4.1 por partido)",
-    "Adelaide no deja su arco en cero hace 10 partidos y su goleador Burkitt sale desde el banco; Stamatelopoulos (Macarthur) marcó en sus últimos 3"
-   ]
-  },
-  {
    "id": "2026-12-11-eerste-stake10",
    "fecha": "2026-12-11",
    "hora": "14:00",
@@ -365,26 +342,26 @@
    ]
   },
   {
-   "id": "2026-12-11-regalo-1",
+   "id": "2026-12-11-stake10",
    "fecha": "2026-12-11",
-   "hora": "03:00",
-   "liga": "Australia (A-League y A-League Femenina)",
-   "partido": "Perth Glory vs Melbourne City + WS Wanderers F vs Newcastle F",
-   "mercado": "Combinada: Más de 1.5 goles (Perth-City) + Menos de 3.5 goles (Wanderers-Newcastle F)",
-   "cuota": 1.62,
-   "cuota_min": 1.75,
-   "prob": 58,
-   "valor": -6,
-   "stake": 4,
-   "tipo": "regalo",
-   "canal": "telegram",
-   "orden": 2,
+   "hora": "03:40",
+   "liga": "A-League Men (Australia)",
+   "partido": "Adelaide United vs Macarthur FC",
+   "mercado": "Más de 2.5 goles",
+   "cuota": 1.8,
+   "cuota_min": 1.7,
+   "prob": 62,
+   "valor": 11.6,
+   "stake": 7,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
    "estado": "perdido",
-   "marcador": "1-2 / 0-1",
+   "marcador": "0-1",
    "argumentos": [
-    "Perth ganó sus 2 partidos en casa (4-0 y 2-1) y 4 de sus 6 partidos pasaron de 2.5 goles",
-    "Newcastle F lleva 2 goles en 4 partidos y Wanderers F 5 en 4: partido de pocos goles",
-    "Solo jugar si la combinada paga 1.75 o más; por debajo no tiene valor"
+    "Adelaide es último: 14 goles recibidos en 5 partidos y los 5 pasaron de 2.5 goles",
+    "En los últimos 8 cara a cara hubo 33 goles (4.1 por partido)",
+    "Adelaide no deja su arco en cero hace 10 partidos y su goleador Burkitt sale desde el banco; Stamatelopoulos (Macarthur) marcó en sus últimos 3"
    ]
   },
   {
@@ -411,26 +388,26 @@
    ]
   },
   {
-   "id": "2026-12-11-regalo-2",
+   "id": "2026-12-11-regalo-1",
    "fecha": "2026-12-11",
-   "hora": "00:50",
-   "liga": "Australia (Australian Championship y A-League Femenina)",
-   "partido": "Adelaide F vs Sydney F + Preston Lions vs South Melbourne",
-   "mercado": "Combinada: Menos de 3.5 goles (Adelaide F-Sydney F) + Más de 1.5 goles en 90 min (Preston-South Melbourne)",
-   "cuota": 1.65,
-   "cuota_min": 1.85,
-   "prob": 55,
-   "valor": -9.3,
+   "hora": "03:00",
+   "liga": "Australia (A-League y A-League Femenina)",
+   "partido": "Perth Glory vs Melbourne City + WS Wanderers F vs Newcastle F",
+   "mercado": "Combinada: Más de 1.5 goles (Perth-City) + Menos de 3.5 goles (Wanderers-Newcastle F)",
+   "cuota": 1.62,
+   "cuota_min": 1.75,
+   "prob": 58,
+   "valor": -6,
    "stake": 4,
    "tipo": "regalo",
-   "canal": "instagram",
-   "orden": 3,
-   "estado": "ganado",
-   "marcador": "1-2 / 3-1",
+   "canal": "telegram",
+   "orden": 2,
+   "estado": "perdido",
+   "marcador": "1-2 / 0-1",
    "argumentos": [
-    "Adelaide F marcó 3 goles en 5 partidos y sus últimos 3 duelos con Sydney F fueron 0-0, 0-0 y 2-2",
-    "En 6 de los últimos 7 partidos de Preston hubo más de 2.5 goles; su delantero Brooks es el goleador del torneo con 8",
-    "Es una final y South Melbourne tuvo la mejor defensa: solo jugar si la combinada paga 1.85 o más"
+    "Perth ganó sus 2 partidos en casa (4-0 y 2-1) y 4 de sus 6 partidos pasaron de 2.5 goles",
+    "Newcastle F lleva 2 goles en 4 partidos y Wanderers F 5 en 4: partido de pocos goles",
+    "Solo jugar si la combinada paga 1.75 o más; por debajo no tiene valor"
    ]
   },
   {
@@ -454,6 +431,73 @@
     "VVV es el visitante más goleador: 21 goles en 9 partidos fuera",
     "Almere marca 2.1 goles por partido en casa",
     "Almere perdió sus últimos 3 partidos y VVV recibe 1.6 goles por partido fuera"
+   ]
+  },
+  {
+   "id": "2026-12-11-regalo-2",
+   "fecha": "2026-12-11",
+   "hora": "00:50",
+   "liga": "Australia (Australian Championship y A-League Femenina)",
+   "partido": "Adelaide F vs Sydney F + Preston Lions vs South Melbourne",
+   "mercado": "Combinada: Menos de 3.5 goles (Adelaide F-Sydney F) + Más de 1.5 goles en 90 min (Preston-South Melbourne)",
+   "cuota": 1.65,
+   "cuota_min": 1.85,
+   "prob": 55,
+   "valor": -9.3,
+   "stake": 4,
+   "tipo": "regalo",
+   "canal": "instagram",
+   "orden": 3,
+   "estado": "ganado",
+   "marcador": "1-2 / 3-1",
+   "argumentos": [
+    "Adelaide F marcó 3 goles en 5 partidos y sus últimos 3 duelos con Sydney F fueron 0-0, 0-0 y 2-2",
+    "En 6 de los últimos 7 partidos de Preston hubo más de 2.5 goles; su delantero Brooks es el goleador del torneo con 8",
+    "Es una final y South Melbourne tuvo la mejor defensa: solo jugar si la combinada paga 1.85 o más"
+   ]
+  },
+  {
+   "id": "2026-12-12-stake10",
+   "fecha": "2026-12-12",
+   "hora": "12:45",
+   "liga": "Eredivisie (Países Bajos)",
+   "partido": "Heerenveen vs Go Ahead Eagles",
+   "mercado": "Gana Heerenveen",
+   "cuota": 1.72,
+   "cuota_min": 1.68,
+   "prob": 62,
+   "valor": 6.6,
+   "stake": 8,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "Heerenveen gana sus últimos 6 partidos (5 de liga, con 5-3 al Feyenoord) y es 4º con 30 puntos",
+    "Go Ahead Eagles fuera: solo 6 puntos y 10 goles a favor por 23 en contra; perdió 0-4 en PSV y 0-4 en Cambuur",
+    "Go Ahead tiene 6 bajas (Linthorst, James, Margaret, Marsman, Saathof y Meulensteen); Heerenveen sin bajas reportadas"
+   ]
+  },
+  {
+   "id": "2026-12-12-regalo-1",
+   "fecha": "2026-12-12",
+   "hora": "10:00",
+   "liga": "EFL Championship (Inglaterra)",
+   "partido": "Blackburn Rovers vs Derby County",
+   "mercado": "Blackburn o empate (No · gana Derby)",
+   "cuota": 1.41,
+   "cuota_min": 1.39,
+   "prob": 73,
+   "valor": 2.9,
+   "stake": 5,
+   "tipo": "regalo",
+   "canal": "telegram",
+   "orden": 2,
+   "estado": "pendiente",
+   "argumentos": [
+    "Derby es 23º con 15 puntos y fuera suma solo 6 puntos, con 8 goles a favor y 21 en contra",
+    "Blackburn en casa: 6 ganados, 1 empate y 3 perdidos (17-12)",
+    "Derby perdió 4 de sus últimos 6 y no marcó en 3 de ellos"
    ]
   }
  ]
