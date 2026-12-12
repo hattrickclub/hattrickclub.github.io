@@ -472,7 +472,8 @@
    "tipo": "stake10",
    "canal": "todos",
    "orden": 1,
-   "estado": "pendiente",
+   "estado": "ganado",
+   "marcador": "3-0",
    "argumentos": [
     "Heerenveen gana sus últimos 6 partidos (5 de liga, con 5-3 al Feyenoord) y es 4º con 30 puntos",
     "Go Ahead Eagles fuera: solo 6 puntos y 10 goles a favor por 23 en contra; perdió 0-4 en PSV y 0-4 en Cambuur",
