@@ -465,6 +465,7 @@
    "mercado": "Gana Heerenveen",
    "cuota": 1.72,
    "cuota_min": 1.68,
+   "cuota_cierre": 1.69,
    "prob": 62,
    "valor": 6.6,
    "stake": 8,
@@ -494,7 +495,8 @@
    "tipo": "regalo",
    "canal": "telegram",
    "orden": 2,
-   "estado": "pendiente",
+   "estado": "perdido",
+   "marcador": "0-1",
    "argumentos": [
     "Derby es 23º con 15 puntos y fuera suma solo 6 puntos, con 8 goles a favor y 21 en contra",
     "Blackburn en casa: 6 ganados, 1 empate y 3 perdidos (17-12)",
