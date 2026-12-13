@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-12",
+ "generado": "2026-12-13",
  "links": {},
  "picks": [
   {
@@ -513,13 +513,15 @@
    "mercado": "Ambos marcan: Sí",
    "cuota": 1.49,
    "cuota_min": 1.43,
+   "cuota_cierre": 1.4,
    "prob": 71,
    "valor": 5.8,
    "stake": 6,
    "tipo": "regalo",
    "canal": "telegram",
    "orden": 2,
-   "estado": "pendiente",
+   "estado": "anulado",
+   "motivo": "la cuota bajó a 1.40, por debajo del mínimo 1.43",
    "argumentos": [
     "Groningen marcó en sus 8 partidos de liga en casa (15 goles) y Feyenoord marca 3 por partido fuera (24 goles en 8)",
     "Los partidos de Groningen en casa promedian 4.1 goles y los de Feyenoord fuera 4.6; ambos marcaron en los últimos 5 de Groningen",
@@ -535,6 +537,7 @@
    "mercado": "Menos de 3.5 goles",
    "cuota": 1.49,
    "cuota_min": 1.43,
+   "cuota_cierre": 1.44,
    "prob": 71,
    "valor": 5.8,
    "stake": 6,
