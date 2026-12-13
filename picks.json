@@ -544,12 +544,13 @@
    "tipo": "regalo",
    "canal": "instagram",
    "orden": 3,
-   "estado": "pendiente",
+   "estado": "ganado",
    "argumentos": [
     "Brighton no marcó en sus últimos 4 partidos de liga (0-0, 0-0, 0-1 y 0-2)",
     "Brighton en casa recibió solo 2 goles en 6 partidos y viene de 2 porterías a cero seguidas",
     "Everton fuera: 5 goles en sus salidas, 3 sin marcar; sin Tarkowski (sancionado) ni Norgaard"
-   ]
+   ],
+   "marcador": "2-1"
   }
  ]
 }
