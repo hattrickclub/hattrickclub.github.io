@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-13",
+ "generado": "2026-12-19",
  "links": {},
  "picks": [
   {
@@ -551,6 +551,50 @@
     "Everton fuera: 5 goles en sus salidas, 3 sin marcar; sin Tarkowski (sancionado) ni Norgaard"
    ],
    "marcador": "2-1"
+  },
+  {
+   "id": "2026-12-19-stake10",
+   "fecha": "2026-12-19",
+   "hora": "09:30",
+   "liga": "Bundesliga",
+   "partido": "Leverkusen vs Frankfurt + Leipzig vs Dortmund",
+   "mercado": "Leverkusen más de 1.5 goles + Más de 1.5 goles en Leipzig–Dortmund",
+   "cuota": 1.62,
+   "cuota_min": 1.6,
+   "prob": 65,
+   "valor": 5.3,
+   "stake": 8,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "Leverkusen marcó 2 goles o más en 12 de sus 13 partidos de liga y ganó sus últimos 5",
+    "Frankfurt recibe 2.43 goles por partido fuera y no ha dejado el arco en cero de visita",
+    "Dortmund juega sin su portero titular Kobel y con la defensa improvisada; Leipzig ganó sus 3 últimos en casa"
+   ]
+  },
+  {
+   "id": "2026-12-19-regalo-1",
+   "fecha": "2026-12-19",
+   "hora": "12:45",
+   "liga": "Eredivisie",
+   "partido": "Fortuna Sittard vs Sparta Rotterdam",
+   "mercado": "Más de 2.5 goles",
+   "cuota": 1.62,
+   "cuota_min": 1.58,
+   "prob": 64,
+   "valor": 3.7,
+   "stake": 5,
+   "tipo": "regalo",
+   "canal": "telegram",
+   "orden": 2,
+   "estado": "pendiente",
+   "argumentos": [
+    "Los últimos 5 partidos de Sparta pasaron de 2.5 goles",
+    "Sparta recibe 2.6 goles por partido y Fortuna no ha dejado el arco en cero en casa",
+    "Goles esperados parejos: unos 1.5 para cada equipo"
+   ]
   }
  ]
 }
