@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-19",
+ "generado": "2026-12-27",
  "links": {},
  "picks": [
   {
@@ -595,6 +595,78 @@
     "Sparta recibe 2.6 goles por partido y Fortuna no ha dejado el arco en cero en casa",
     "Goles esperados parejos: unos 1.5 para cada equipo"
    ]
+  },
+  {
+   "id": "2026-12-27-stake10",
+   "fecha": "2026-12-27",
+   "hora": "09:00",
+   "liga": "Premier League",
+   "partido": "Coventry City vs Chelsea",
+   "mercado": "Más de 2.5 goles",
+   "casa": "Bovada (cuota aprox., confirmar; juega solo a 1.74 o más)",
+   "cuota": 1.75,
+   "cuota_min": 1.74,
+   "prob": 60,
+   "valor": 5.0,
+   "stake": 6,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "Coventry recibe más de 2 goles por partido y en casa lleva 12 a favor y 17 en contra",
+    "Chelsea: 30 goles a favor y 31 en contra en 17 partidos, partidos abiertos",
+    "Los modelos proyectan entre 3.1 y 3.5 goles en total"
+   ],
+   "fundamento": "Modelo de goles (Coventry 1.2 · Chelsea 1.95): Más de 2.5 ~60%. A 1.75 da +5% de valor. Por debajo de 1.74 no se juega. Contra-argumento: primer duelo desde 2009 y Chelsea sin Reece James; un 1-0 tempranero puede cerrar el partido."
+  },
+  {
+   "id": "2026-12-27-regalo-1",
+   "fecha": "2026-12-27",
+   "hora": "11:30",
+   "liga": "Premier League",
+   "partido": "Manchester United vs Nottingham Forest",
+   "mercado": "Ambos marcan: Sí",
+   "casa": "Bovada (cuota aprox., confirmar; juega solo a 1.72 o más)",
+   "cuota": 1.75,
+   "cuota_min": 1.72,
+   "prob": 59,
+   "valor": 3.3,
+   "stake": 5,
+   "tipo": "regalo",
+   "canal": "telegram",
+   "orden": 2,
+   "estado": "pendiente",
+   "argumentos": [
+    "Ninguno de los dos dejó el arco en cero en sus últimos 5 partidos",
+    "United recibe 2.2 goles por partido en sus últimos 5 (perdió 3-2 con Arsenal)",
+    "Forest lleva 5 partidos sin perder y le metió 3 a Chelsea"
+   ],
+   "fundamento": "Modelo: ambos marcan ~59%. A 1.75 hay valor pequeño. Contra-argumento: Forest anota poco fuera (1.0 por partido en los últimos 5)."
+  },
+  {
+   "id": "2026-12-27-regalo-2",
+   "fecha": "2026-12-27",
+   "hora": "12:30",
+   "liga": "Pro League (Bélgica)",
+   "partido": "Gent vs Royal Antwerp",
+   "mercado": "Gent gana (empate devuelve)",
+   "casa": "Bovada (Draw No Bet; cuota aprox., confirmar; juega solo a 1.45 o más)",
+   "cuota": 1.48,
+   "cuota_min": 1.45,
+   "prob": 70,
+   "valor": 3.6,
+   "stake": 5,
+   "tipo": "regalo",
+   "canal": "instagram",
+   "orden": 3,
+   "estado": "pendiente",
+   "argumentos": [
+    "Gent ganó sus últimos 5 partidos en casa",
+    "Gent 4º con 29 puntos; Antwerp 13º con 16 y diferencia de goles negativa",
+    "Antwerp recibe 1.5 goles por partido fuera"
+   ],
+   "fundamento": "Modelo: Gent gana ~52%, Antwerp ~22%; con el empate devuelto queda ~70%. Contra-argumento: Antwerp ganó 0-2 en Gent la temporada pasada y en 5 duelos seguidos el hándicap +1 de Antwerp salió."
   }
  ]
 }
