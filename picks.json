@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-27",
+ "generado": "2026-12-29",
  "links": {},
  "picks": [
   {
@@ -667,6 +667,54 @@
     "Antwerp recibe 1.5 goles por partido fuera"
    ],
    "fundamento": "Modelo: Gent gana ~52%, Antwerp ~22%; con el empate devuelto queda ~70%. Contra-argumento: Antwerp ganó 0-2 en Gent la temporada pasada y en 5 duelos seguidos el hándicap +1 de Antwerp salió."
+  },
+  {
+   "id": "2026-12-29-stake10",
+   "fecha": "2026-12-29",
+   "hora": "14:30",
+   "liga": "Premier League",
+   "partido": "Tottenham vs Brighton",
+   "mercado": "Menos de 2.5 goles",
+   "casa": "Bovada (cuota aprox., confirmar; juega solo a 2.00 o más)",
+   "cuota": 2.05,
+   "cuota_min": 2.0,
+   "prob": 52,
+   "valor": 6.6,
+   "stake": 5,
+   "tipo": "stake10",
+   "canal": "todos",
+   "orden": 1,
+   "estado": "pendiente",
+   "argumentos": [
+    "Brighton tiene la mejor defensa de la liga: 11 goles en contra en 17 partidos",
+    "En los últimos 10 de Tottenham solo 2 pasaron de 2.5 goles; Brighton solo tuvo 1 partido con gol de ambos en sus últimos 10",
+    "Tottenham llega sin gol de visitante en sus 2 últimas (0-2 en Hull, 2-1 en Liverpool) y anota poco: 18 goles en 17"
+   ],
+   "fundamento": "Nuestro modelo da ~58% al menos de 2.5; el mercado da ~47%. Tomamos un punto medio de 52%. A 2.05 da +6.6% de valor; por debajo de 2.00 no se juega. Contra-argumento: Brighton viene de golear 4-0 dos veces seguidas."
+  },
+  {
+   "id": "2026-12-29-regalo-1",
+   "fecha": "2026-12-29",
+   "hora": "14:30",
+   "liga": "Premier League",
+   "partido": "Hull City vs Leeds United",
+   "mercado": "Menos de 2.5 goles",
+   "casa": "Bovada (cuota aprox., confirmar; juega solo a 1.74 o más)",
+   "cuota": 1.75,
+   "cuota_min": 1.74,
+   "prob": 58,
+   "valor": 1.5,
+   "stake": 4,
+   "tipo": "regalo",
+   "canal": "telegram",
+   "orden": 2,
+   "estado": "pendiente",
+   "argumentos": [
+    "Leeds recibe muy poco: 14 goles en 17 partidos",
+    "Ninguno anota mucho: 22 y 23 goles en 17 partidos",
+    "Goles esperados de unos 1.1 para Hull y 1.2 para Leeds en un derbi de Yorkshire cerrado"
+   ],
+   "fundamento": "Modelos entre 55% y 60% para menos de 2.5. Valor pequeño a 1.75. Contra-argumento: el último duelo terminó 3-3 y Hull jugó hace 3 días contra Liverpool."
   }
  ]
 }
